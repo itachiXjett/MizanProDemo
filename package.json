@@ -1,0 +1,22 @@
+{
+  "name": "mizanpro-demo",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "MizanPro demo build: the phone app only, without the behind-the-scenes console.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "generate": "node data/generate.mjs",
+    "test": "node --test tools/test/tools.test.mjs agent/test/agent.test.mjs cih/test/proxy.test.mjs",
+    "demo:tools": "node tools/demo.mjs",
+    "agent": "node agent/cli.mjs",
+    "dev": "netlify dev",
+    "start": "node scripts/serve.mjs",
+    "proxy": "node scripts/mock-proxy.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}

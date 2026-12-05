@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MizanPro — démo</title>
+  <meta name="description" content="MizanPro: l’agent financier des micro-entreprises marocaines, en plugin de l’app CIH. Prototype hackathon, données fictives.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..800&family=Noto+Sans+Tifinagh&display=swap">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+      <span class="brand-name">MizanPro</span>
+      <span class="brand-note" data-i18n="prototype"></span>
+    </div>
+    <label class="persona">
+      <span class="sr-only" data-i18n="persona"></span>
+      <select id="persona" aria-label="Persona">
+        <option value="biz_fatima">Atelier Couture Fatima · Fès</option>
+        <option value="biz_hanout">Hanout Idder · Agadir</option>
+        <option value="biz_cafe">Café Al Waha · Casablanca</option>
+        <option value="biz_taxi">Petit Taxi Youssef · Marrakech</option>
+      </select>
+    </label>
+    <div class="langs" role="group" aria-label="Langue" id="langs"></div>
+    <div class="demo" role="group" aria-label="Démo">
+      <button type="button" class="btn btn-primary" id="demo-check" data-i18n="demo_check"></button>
+      <button type="button" class="btn" id="demo-event" data-i18n="demo_event"></button>
+      <button type="button" class="btn btn-quiet" id="demo-reset" data-i18n="demo_reset"></button>
+    </div>
+  </header>
+
+  <main class="stage stage-demo">
+    <section class="phone" aria-label="Application MizanPro">
+      <div class="screen" id="screen">
+        <header class="app-head">
+          <div>
+            <p class="hello" id="hello"></p>
+            <p class="biz" id="biz"></p>
+          </div>
+          <span class="avatar" id="avatar" aria-hidden="true"></span>
+        </header>
+
+        <div class="views">
+          <section class="view" id="view-home" aria-live="polite"></section>
+          <section class="view" id="view-agent" hidden>
+            <div class="chat" id="chat" aria-live="polite"></div>
+            <div class="chips" id="chips"></div>
+            <form class="composer" id="composer" autocomplete="off">
+              <button type="button" class="icon-btn" id="mic" aria-label="Parler">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+              </button>
+              <input id="ask" name="ask" maxlength="500" required>
+              <button type="submit" class="icon-btn icon-send" id="send" aria-label="Envoyer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5 3 10l12 2-12 2z"/></svg>
+              </button>
+            </form>
+          </section>
+          <section class="view" id="view-actions" hidden></section>
+          <section class="view" id="view-insights" hidden></section>
+        </div>
+
+        <nav class="tabbar" aria-label="Navigation">
+          <button type="button" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span data-i18n="tab_home"></span></button>
+          <button type="button" data-tab="agent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><span data-i18n="tab_agent"></span></button>
+          <button type="button" data-tab="actions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 16.2-3.5-3.5L4 14.2l5 5 11-11-1.5-1.5z"/></svg><span data-i18n="tab_actions"></span><b class="badge" id="badge" hidden></b></button>
+          <button type="button" data-tab="insights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10h3v10zm5.5 0V4h3v16zM16 20v-7h3v7z"/></svg><span data-i18n="tab_insights"></span></button>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="otp-dialog">
+    <form method="dialog" id="otp-form">
+      <h3 data-i18n="otp_title"></h3>
+      <p class="dialog-sub" id="otp-what"></p>
+      <input id="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required aria-describedby="otp-hint">
+      <p class="hint" id="otp-hint" data-i18n="otp_hint"></p>
+      <p class="error" id="otp-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-quiet" id="otp-cancel" data-i18n="cancel"></button>
+        <button type="submit" class="btn btn-primary" data-i18n="otp_confirm"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="consent-dialog">
+    <form method="dialog" id="consent-form">
+      <h3 data-i18n="consent_title"></h3>
+      <p data-i18n="consent_body"></p>
+      <ul id="consent-purposes" class="purposes"></ul>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-quiet" id="consent-cancel" data-i18n="cancel"></button>
+        <button type="submit" class="btn btn-primary" data-i18n="consent_accept"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="cash-dialog">
+    <form method="dialog" id="cash-form" autocomplete="off">
+      <h3 id="cash-title"></h3>
+      <div class="big-choices" id="cash-dir" role="group"></div>
+      <label class="field"><span id="cash-amount-label"></span>
+        <input id="cash-amount" inputmode="decimal" maxlength="9" required dir="ltr">
+      </label>
+      <p class="field-label" id="cash-cat-label"></p>
+      <div class="cat-choices" id="cash-cats" role="group"></div>
+      <p class="hint" id="cash-note"></p>
+      <p class="error" id="cash-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-quiet" id="cash-cancel"></button>
+        <button type="submit" class="btn btn-primary" id="cash-save"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

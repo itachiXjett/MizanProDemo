@@ -1,0 +1,3 @@
+/* Demo build: the phone alone, centred. No behind-the-scenes panel. */
+.stage.stage-demo { grid-template-columns: 410px; justify-content: center; }
+.stage-demo .phone { position: static; height: min(880px, calc(100vh - 110px)); }

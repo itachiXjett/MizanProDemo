@@ -1,0 +1,19 @@
+[build]
+  publish = "web"
+  command = "echo 'no build step'"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["data/output/businesses.json", "data/output/transactions.json"]
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Security headers for the web app
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'"

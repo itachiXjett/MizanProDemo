@@ -1,0 +1,80 @@
+[
+  {
+    "business_id": "biz_fatima",
+    "display_name": "Atelier Couture Fatima",
+    "owner_first_name": "Fatima",
+    "sector": "tailoring",
+    "city": "Fès",
+    "employees": 2,
+    "preferred_language": "darija_ar",
+    "secondary_languages": [
+      "fr"
+    ],
+    "account_id": "CIH-****-4821",
+    "has_pos_terminal": false,
+    "opened_at": "2019-03-11",
+    "story": "Sewing workshop making traditional and wedding outfits. Peaks before Eid al-Fitr, Eid al-Adha and during summer wedding season. Mixes personal and business spending.",
+    "data_start": "2025-12-01",
+    "data_end": "2026-11-30",
+    "opening_balance": 8000
+  },
+  {
+    "business_id": "biz_hanout",
+    "display_name": "Hanout Idder",
+    "owner_first_name": "Idder",
+    "sector": "grocery",
+    "city": "Agadir",
+    "employees": 0,
+    "preferred_language": "tzm",
+    "secondary_languages": [
+      "darija_ar"
+    ],
+    "account_id": "CIH-****-1376",
+    "has_pos_terminal": false,
+    "opened_at": "2016-07-02",
+    "story": "Neighbourhood grocery. High volume, thin margin (~20%). Mostly cash. Strong Ramadan and summer (diaspora) peaks. Buys stock twice a week.",
+    "data_start": "2025-12-01",
+    "data_end": "2026-11-30",
+    "opening_balance": 5000
+  },
+  {
+    "business_id": "biz_cafe",
+    "display_name": "Café Al Waha",
+    "owner_first_name": "Karim",
+    "sector": "cafe",
+    "city": "Casablanca",
+    "employees": 3,
+    "preferred_language": "fr",
+    "secondary_languages": [
+      "darija_latin",
+      "en"
+    ],
+    "account_id": "CIH-****-9054",
+    "has_pos_terminal": true,
+    "opened_at": "2021-09-20",
+    "story": "Neighbourhood café with a POS terminal. Revenue drops sharply during Ramadan daytime and in August. Repays an equipment loan.",
+    "data_start": "2025-12-01",
+    "data_end": "2026-11-30",
+    "opening_balance": 9000
+  },
+  {
+    "business_id": "biz_taxi",
+    "display_name": "Petit Taxi Youssef",
+    "owner_first_name": "Youssef",
+    "sector": "transport",
+    "city": "Marrakech",
+    "employees": 0,
+    "preferred_language": "darija_latin",
+    "secondary_languages": [
+      "en",
+      "fr"
+    ],
+    "account_id": "CIH-****-6630",
+    "has_pos_terminal": false,
+    "opened_at": "2022-01-15",
+    "story": "Petit taxi driver renting a licence (agrément). Cash income, daily fuel costs. Tourist peaks in spring, summer and December.",
+    "data_start": "2025-12-01",
+    "data_end": "2026-11-30",
+    "opening_balance": 3000
+  }
+]

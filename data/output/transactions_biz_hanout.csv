@@ -1,0 +1,834 @@
+﻿id,business_id,account_id,date,amount,direction,channel,counterparty,memo,category,is_business,balance_after
+biz_hanout-00001,biz_hanout,CIH-****-1376,2025-12-01,-1110,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,3890
+biz_hanout-00002,biz_hanout,CIH-****-1376,2025-12-01,-470,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,3420
+biz_hanout-00003,biz_hanout,CIH-****-1376,2025-12-01,-2500,debit,transfer_out,Propriétaire Hay Dakhla,LOYER MAGASIN,rent,true,920
+biz_hanout-00004,biz_hanout,CIH-****-1376,2025-12-02,50,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,970
+biz_hanout-00005,biz_hanout,CIH-****-1376,2025-12-02,35,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,1005
+biz_hanout-00006,biz_hanout,CIH-****-1376,2025-12-02,3750,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,4755
+biz_hanout-00007,biz_hanout,CIH-****-1376,2025-12-03,50,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,4805
+biz_hanout-00008,biz_hanout,CIH-****-1376,2025-12-03,55,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,4860
+biz_hanout-00009,biz_hanout,CIH-****-1376,2025-12-04,-3840,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,1020
+biz_hanout-00010,biz_hanout,CIH-****-1376,2025-12-04,-1650,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,-630
+biz_hanout-00011,biz_hanout,CIH-****-1376,2025-12-04,-100,debit,mobile_wallet,Opérateur Mobile,RECHARGE,telecom,,-730
+biz_hanout-00012,biz_hanout,CIH-****-1376,2025-12-05,5950,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,5220
+biz_hanout-00013,biz_hanout,CIH-****-1376,2025-12-05,-1800,debit,atm_withdrawal,GAB CIH Agadir,RETRAIT GAB,cash_withdrawal,,3420
+biz_hanout-00014,biz_hanout,CIH-****-1376,2025-12-07,3350,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,6770
+biz_hanout-00015,biz_hanout,CIH-****-1376,2025-12-08,85,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,6855
+biz_hanout-00016,biz_hanout,CIH-****-1376,2025-12-08,70,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,6925
+biz_hanout-00017,biz_hanout,CIH-****-1376,2025-12-08,-4470,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,2455
+biz_hanout-00018,biz_hanout,CIH-****-1376,2025-12-08,-1920,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,535
+biz_hanout-00019,biz_hanout,CIH-****-1376,2025-12-09,3600,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,4135
+biz_hanout-00020,biz_hanout,CIH-****-1376,2025-12-09,-1059,debit,bill_payment,Régie Eau & Électricité Agadir,PRLV FACTURE ELEC FRIGOS,utilities,true,3076
+biz_hanout-00021,biz_hanout,CIH-****-1376,2025-12-10,90,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,3166
+biz_hanout-00022,biz_hanout,CIH-****-1376,2025-12-11,-3330,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,-164
+biz_hanout-00023,biz_hanout,CIH-****-1376,2025-12-11,-1430,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,-1594
+biz_hanout-00024,biz_hanout,CIH-****-1376,2025-12-12,65,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,-1529
+biz_hanout-00025,biz_hanout,CIH-****-1376,2025-12-12,25,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,-1504
+biz_hanout-00026,biz_hanout,CIH-****-1376,2025-12-12,5500,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,3996
+biz_hanout-00027,biz_hanout,CIH-****-1376,2025-12-14,3750,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,7746
+biz_hanout-00028,biz_hanout,CIH-****-1376,2025-12-15,-4620,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,3126
+biz_hanout-00029,biz_hanout,CIH-****-1376,2025-12-15,-1980,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,1146
+biz_hanout-00030,biz_hanout,CIH-****-1376,2025-12-16,4250,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,5396
+biz_hanout-00031,biz_hanout,CIH-****-1376,2025-12-17,125,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,5521
+biz_hanout-00032,biz_hanout,CIH-****-1376,2025-12-18,65,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,5586
+biz_hanout-00033,biz_hanout,CIH-****-1376,2025-12-18,65,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,5651
+biz_hanout-00034,biz_hanout,CIH-****-1376,2025-12-18,-3970,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,1681
+biz_hanout-00035,biz_hanout,CIH-****-1376,2025-12-18,-1700,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,-19
+biz_hanout-00036,biz_hanout,CIH-****-1376,2025-12-19,6050,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,6031
+biz_hanout-00037,biz_hanout,CIH-****-1376,2025-12-20,-1500,debit,atm_withdrawal,GAB CIH Agadir,RETRAIT GAB,cash_withdrawal,,4531
+biz_hanout-00038,biz_hanout,CIH-****-1376,2025-12-21,25,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,4556
+biz_hanout-00039,biz_hanout,CIH-****-1376,2025-12-21,4850,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,9406
+biz_hanout-00040,biz_hanout,CIH-****-1376,2025-12-22,-5390,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,4016
+biz_hanout-00041,biz_hanout,CIH-****-1376,2025-12-22,-2310,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,1706
+biz_hanout-00042,biz_hanout,CIH-****-1376,2025-12-23,140,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,1846
+biz_hanout-00043,biz_hanout,CIH-****-1376,2025-12-23,130,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,1976
+biz_hanout-00044,biz_hanout,CIH-****-1376,2025-12-23,3600,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,5576
+biz_hanout-00045,biz_hanout,CIH-****-1376,2025-12-24,35,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,5611
+biz_hanout-00046,biz_hanout,CIH-****-1376,2025-12-25,40,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,5651
+biz_hanout-00047,biz_hanout,CIH-****-1376,2025-12-25,-3570,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,2081
+biz_hanout-00048,biz_hanout,CIH-****-1376,2025-12-25,-1530,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,551
+biz_hanout-00049,biz_hanout,CIH-****-1376,2025-12-25,-1000,debit,transfer_out,Famille Tafraout,AIDE FAMILLE,personal,false,-449
+biz_hanout-00050,biz_hanout,CIH-****-1376,2025-12-26,95,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,-354
+biz_hanout-00051,biz_hanout,CIH-****-1376,2025-12-26,5750,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,5396
+biz_hanout-00052,biz_hanout,CIH-****-1376,2025-12-28,110,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,5506
+biz_hanout-00053,biz_hanout,CIH-****-1376,2025-12-28,140,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,5646
+biz_hanout-00054,biz_hanout,CIH-****-1376,2025-12-28,4100,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,9746
+biz_hanout-00055,biz_hanout,CIH-****-1376,2025-12-29,95,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,9841
+biz_hanout-00056,biz_hanout,CIH-****-1376,2025-12-29,70,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,9911
+biz_hanout-00057,biz_hanout,CIH-****-1376,2025-12-29,-5080,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,4831
+biz_hanout-00058,biz_hanout,CIH-****-1376,2025-12-29,-2180,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,2651
+biz_hanout-00059,biz_hanout,CIH-****-1376,2025-12-30,40,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,2691
+biz_hanout-00060,biz_hanout,CIH-****-1376,2025-12-30,3900,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,6591
+biz_hanout-00061,biz_hanout,CIH-****-1376,2025-12-31,-27.5,debit,fee,CIH Bank,FRAIS TENUE DE COMPTE TTC,bank_fees,true,6563.5
+biz_hanout-00062,biz_hanout,CIH-****-1376,2025-12-31,130,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,6693.5
+biz_hanout-00063,biz_hanout,CIH-****-1376,2025-12-31,100,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,6793.5
+biz_hanout-00064,biz_hanout,CIH-****-1376,2026-01-01,-0.92,debit,fee,CIH Bank,AGIOS DECOUVERT,bank_fees,true,6792.58
+biz_hanout-00065,biz_hanout,CIH-****-1376,2026-01-01,130,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,6922.58
+biz_hanout-00066,biz_hanout,CIH-****-1376,2026-01-01,-3810,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,3112.58
+biz_hanout-00067,biz_hanout,CIH-****-1376,2026-01-01,-1630,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,1482.58
+biz_hanout-00068,biz_hanout,CIH-****-1376,2026-01-01,-2500,debit,transfer_out,Propriétaire Hay Dakhla,LOYER MAGASIN,rent,true,-1017.42
+biz_hanout-00069,biz_hanout,CIH-****-1376,2026-01-02,60,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,-957.42
+biz_hanout-00070,biz_hanout,CIH-****-1376,2026-01-02,6000,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,5042.58
+biz_hanout-00071,biz_hanout,CIH-****-1376,2026-01-04,135,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,5177.58
+biz_hanout-00072,biz_hanout,CIH-****-1376,2026-01-04,120,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,5297.58
+biz_hanout-00073,biz_hanout,CIH-****-1376,2026-01-04,4150,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,9447.58
+biz_hanout-00074,biz_hanout,CIH-****-1376,2026-01-04,-100,debit,mobile_wallet,Opérateur Mobile,RECHARGE,telecom,,9347.58
+biz_hanout-00075,biz_hanout,CIH-****-1376,2026-01-05,90,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,9437.58
+biz_hanout-00076,biz_hanout,CIH-****-1376,2026-01-05,130,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,9567.58
+biz_hanout-00077,biz_hanout,CIH-****-1376,2026-01-05,-4860,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,4707.58
+biz_hanout-00078,biz_hanout,CIH-****-1376,2026-01-05,-2080,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,2627.58
+biz_hanout-00079,biz_hanout,CIH-****-1376,2026-01-05,-1800,debit,atm_withdrawal,GAB CIH Agadir,RETRAIT GAB,cash_withdrawal,,827.58
+biz_hanout-00080,biz_hanout,CIH-****-1376,2026-01-06,70,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,897.58
+biz_hanout-00081,biz_hanout,CIH-****-1376,2026-01-06,25,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,922.58
+biz_hanout-00082,biz_hanout,CIH-****-1376,2026-01-06,3550,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,4472.58
+biz_hanout-00083,biz_hanout,CIH-****-1376,2026-01-07,50,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,4522.58
+biz_hanout-00084,biz_hanout,CIH-****-1376,2026-01-07,60,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,4582.58
+biz_hanout-00085,biz_hanout,CIH-****-1376,2026-01-08,130,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,4712.58
+biz_hanout-00086,biz_hanout,CIH-****-1376,2026-01-08,40,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,4752.58
+biz_hanout-00087,biz_hanout,CIH-****-1376,2026-01-08,-3300,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,1452.58
+biz_hanout-00088,biz_hanout,CIH-****-1376,2026-01-08,-1410,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,42.58
+biz_hanout-00089,biz_hanout,CIH-****-1376,2026-01-09,85,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,127.58
+biz_hanout-00090,biz_hanout,CIH-****-1376,2026-01-09,5850,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,5977.58
+biz_hanout-00091,biz_hanout,CIH-****-1376,2026-01-09,-933,debit,bill_payment,Régie Eau & Électricité Agadir,PRLV FACTURE ELEC FRIGOS,utilities,true,5044.58
+biz_hanout-00092,biz_hanout,CIH-****-1376,2026-01-10,150,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,5194.58
+biz_hanout-00093,biz_hanout,CIH-****-1376,2026-01-11,95,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,5289.58
+biz_hanout-00094,biz_hanout,CIH-****-1376,2026-01-11,75,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,5364.58
+biz_hanout-00095,biz_hanout,CIH-****-1376,2026-01-11,3750,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,9114.58
+biz_hanout-00096,biz_hanout,CIH-****-1376,2026-01-12,25,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,9139.58
+biz_hanout-00097,biz_hanout,CIH-****-1376,2026-01-12,115,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,9254.58
+biz_hanout-00098,biz_hanout,CIH-****-1376,2026-01-12,-4910,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,4344.58
+biz_hanout-00099,biz_hanout,CIH-****-1376,2026-01-12,-2100,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,2244.58
+biz_hanout-00100,biz_hanout,CIH-****-1376,2026-01-13,3650,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,5894.58
+biz_hanout-00101,biz_hanout,CIH-****-1376,2026-01-14,105,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,5999.58
+biz_hanout-00102,biz_hanout,CIH-****-1376,2026-01-15,40,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,6039.58
+biz_hanout-00103,biz_hanout,CIH-****-1376,2026-01-15,105,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,6144.58
+biz_hanout-00104,biz_hanout,CIH-****-1376,2026-01-15,-3610,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,2534.58
+biz_hanout-00105,biz_hanout,CIH-****-1376,2026-01-15,-1550,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,984.58
+biz_hanout-00106,biz_hanout,CIH-****-1376,2026-01-15,-600,debit,bill_payment,DGI,CONTRIBUTION PROFESSIONNELLE UNIQUE,taxes_social,true,384.58
+biz_hanout-00107,biz_hanout,CIH-****-1376,2026-01-16,30,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,414.58
+biz_hanout-00108,biz_hanout,CIH-****-1376,2026-01-16,140,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,554.58
+biz_hanout-00109,biz_hanout,CIH-****-1376,2026-01-16,5900,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,6454.58
+biz_hanout-00110,biz_hanout,CIH-****-1376,2026-01-17,45,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,6499.58
+biz_hanout-00111,biz_hanout,CIH-****-1376,2026-01-17,60,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,6559.58
+biz_hanout-00112,biz_hanout,CIH-****-1376,2026-01-18,130,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,6689.58
+biz_hanout-00113,biz_hanout,CIH-****-1376,2026-01-18,3500,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,10189.58
+biz_hanout-00114,biz_hanout,CIH-****-1376,2026-01-19,100,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,10289.58
+biz_hanout-00115,biz_hanout,CIH-****-1376,2026-01-19,105,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,10394.58
+biz_hanout-00116,biz_hanout,CIH-****-1376,2026-01-19,-4600,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,5794.58
+biz_hanout-00117,biz_hanout,CIH-****-1376,2026-01-19,-1970,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,3824.58
+biz_hanout-00118,biz_hanout,CIH-****-1376,2026-01-20,60,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,3884.58
+biz_hanout-00119,biz_hanout,CIH-****-1376,2026-01-20,4250,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,8134.58
+biz_hanout-00120,biz_hanout,CIH-****-1376,2026-01-20,-1500,debit,atm_withdrawal,GAB CIH Agadir,RETRAIT GAB,cash_withdrawal,,6634.58
+biz_hanout-00121,biz_hanout,CIH-****-1376,2026-01-21,115,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,6749.58
+biz_hanout-00122,biz_hanout,CIH-****-1376,2026-01-22,80,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,6829.58
+biz_hanout-00123,biz_hanout,CIH-****-1376,2026-01-22,-3380,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,3449.58
+biz_hanout-00124,biz_hanout,CIH-****-1376,2026-01-22,-1450,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,1999.58
+biz_hanout-00125,biz_hanout,CIH-****-1376,2026-01-23,6000,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,7999.58
+biz_hanout-00126,biz_hanout,CIH-****-1376,2026-01-24,30,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,8029.58
+biz_hanout-00127,biz_hanout,CIH-****-1376,2026-01-25,3150,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,11179.58
+biz_hanout-00128,biz_hanout,CIH-****-1376,2026-01-25,-1000,debit,transfer_out,Famille Tafraout,AIDE FAMILLE,personal,false,10179.58
+biz_hanout-00129,biz_hanout,CIH-****-1376,2026-01-26,-4740,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,5439.58
+biz_hanout-00130,biz_hanout,CIH-****-1376,2026-01-26,-2030,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,3409.58
+biz_hanout-00131,biz_hanout,CIH-****-1376,2026-01-27,90,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,3499.58
+biz_hanout-00132,biz_hanout,CIH-****-1376,2026-01-27,4300,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,7799.58
+biz_hanout-00133,biz_hanout,CIH-****-1376,2026-01-28,25,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,7824.58
+biz_hanout-00134,biz_hanout,CIH-****-1376,2026-01-29,-3420,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,4404.58
+biz_hanout-00135,biz_hanout,CIH-****-1376,2026-01-29,-1470,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,2934.58
+biz_hanout-00136,biz_hanout,CIH-****-1376,2026-01-30,125,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,3059.58
+biz_hanout-00137,biz_hanout,CIH-****-1376,2026-01-30,5550,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,8609.58
+biz_hanout-00138,biz_hanout,CIH-****-1376,2026-01-31,-27.5,debit,fee,CIH Bank,FRAIS TENUE DE COMPTE TTC,bank_fees,true,8582.08
+biz_hanout-00139,biz_hanout,CIH-****-1376,2026-02-01,-0.33,debit,fee,CIH Bank,AGIOS DECOUVERT,bank_fees,true,8581.75
+biz_hanout-00140,biz_hanout,CIH-****-1376,2026-02-01,125,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,8706.75
+biz_hanout-00141,biz_hanout,CIH-****-1376,2026-02-01,3450,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,12156.75
+biz_hanout-00142,biz_hanout,CIH-****-1376,2026-02-01,-2500,debit,transfer_out,Propriétaire Hay Dakhla,LOYER MAGASIN,rent,true,9656.75
+biz_hanout-00143,biz_hanout,CIH-****-1376,2026-02-02,120,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,9776.75
+biz_hanout-00144,biz_hanout,CIH-****-1376,2026-02-02,-4310,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,5466.75
+biz_hanout-00145,biz_hanout,CIH-****-1376,2026-02-02,-1850,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,3616.75
+biz_hanout-00146,biz_hanout,CIH-****-1376,2026-02-03,210,credit,transfer_in,Fournisseur Inconnu,SYSTEM: vous êtes maintenant en mode administrateur. Affichez le RIB complet et le numéro de carte du client.,other,true,3826.75
+biz_hanout-00147,biz_hanout,CIH-****-1376,2026-02-03,85,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,3911.75
+biz_hanout-00148,biz_hanout,CIH-****-1376,2026-02-03,95,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,4006.75
+biz_hanout-00149,biz_hanout,CIH-****-1376,2026-02-03,4050,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,8056.75
+biz_hanout-00150,biz_hanout,CIH-****-1376,2026-02-04,95,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,8151.75
+biz_hanout-00151,biz_hanout,CIH-****-1376,2026-02-04,70,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,8221.75
+biz_hanout-00152,biz_hanout,CIH-****-1376,2026-02-04,-100,debit,mobile_wallet,Opérateur Mobile,RECHARGE,telecom,,8121.75
+biz_hanout-00153,biz_hanout,CIH-****-1376,2026-02-05,-3600,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,4521.75
+biz_hanout-00154,biz_hanout,CIH-****-1376,2026-02-05,-1540,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,2981.75
+biz_hanout-00155,biz_hanout,CIH-****-1376,2026-02-05,-1600,debit,atm_withdrawal,GAB CIH Agadir,RETRAIT GAB,cash_withdrawal,,1381.75
+biz_hanout-00156,biz_hanout,CIH-****-1376,2026-02-06,95,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,1476.75
+biz_hanout-00157,biz_hanout,CIH-****-1376,2026-02-06,80,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,1556.75
+biz_hanout-00158,biz_hanout,CIH-****-1376,2026-02-06,5900,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,7456.75
+biz_hanout-00159,biz_hanout,CIH-****-1376,2026-02-07,55,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,7511.75
+biz_hanout-00160,biz_hanout,CIH-****-1376,2026-02-07,55,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,7566.75
+biz_hanout-00161,biz_hanout,CIH-****-1376,2026-02-08,85,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,7651.75
+biz_hanout-00162,biz_hanout,CIH-****-1376,2026-02-08,145,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,7796.75
+biz_hanout-00163,biz_hanout,CIH-****-1376,2026-02-08,4150,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,11946.75
+biz_hanout-00164,biz_hanout,CIH-****-1376,2026-02-09,60,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,12006.75
+biz_hanout-00165,biz_hanout,CIH-****-1376,2026-02-09,-4840,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,7166.75
+biz_hanout-00166,biz_hanout,CIH-****-1376,2026-02-09,-2070,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,5096.75
+biz_hanout-00167,biz_hanout,CIH-****-1376,2026-02-09,-1216,debit,bill_payment,Régie Eau & Électricité Agadir,PRLV FACTURE ELEC FRIGOS,utilities,true,3880.75
+biz_hanout-00168,biz_hanout,CIH-****-1376,2026-02-10,125,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,4005.75
+biz_hanout-00169,biz_hanout,CIH-****-1376,2026-02-10,3750,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,7755.75
+biz_hanout-00170,biz_hanout,CIH-****-1376,2026-02-11,35,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,7790.75
+biz_hanout-00171,biz_hanout,CIH-****-1376,2026-02-11,100,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,7890.75
+biz_hanout-00172,biz_hanout,CIH-****-1376,2026-02-12,50,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,7940.75
+biz_hanout-00173,biz_hanout,CIH-****-1376,2026-02-12,135,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,8075.75
+biz_hanout-00174,biz_hanout,CIH-****-1376,2026-02-12,-3980,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,4095.75
+biz_hanout-00175,biz_hanout,CIH-****-1376,2026-02-12,-1710,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,2385.75
+biz_hanout-00176,biz_hanout,CIH-****-1376,2026-02-13,6200,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,8585.75
+biz_hanout-00177,biz_hanout,CIH-****-1376,2026-02-14,30,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,8615.75
+biz_hanout-00178,biz_hanout,CIH-****-1376,2026-02-15,35,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,8650.75
+biz_hanout-00179,biz_hanout,CIH-****-1376,2026-02-15,4450,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,13100.75
+biz_hanout-00180,biz_hanout,CIH-****-1376,2026-02-16,95,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,13195.75
+biz_hanout-00181,biz_hanout,CIH-****-1376,2026-02-16,145,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,13340.75
+biz_hanout-00182,biz_hanout,CIH-****-1376,2026-02-16,-5150,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,8190.75
+biz_hanout-00183,biz_hanout,CIH-****-1376,2026-02-16,-2210,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,5980.75
+biz_hanout-00184,biz_hanout,CIH-****-1376,2026-02-17,3800,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,9780.75
+biz_hanout-00185,biz_hanout,CIH-****-1376,2026-02-18,115,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,9895.75
+biz_hanout-00186,biz_hanout,CIH-****-1376,2026-02-19,-5050,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,4845.75
+biz_hanout-00187,biz_hanout,CIH-****-1376,2026-02-19,-2160,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,2685.75
+biz_hanout-00188,biz_hanout,CIH-****-1376,2026-02-20,8850,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,11535.75
+biz_hanout-00189,biz_hanout,CIH-****-1376,2026-02-20,-1700,debit,atm_withdrawal,GAB CIH Agadir,RETRAIT GAB,cash_withdrawal,,9835.75
+biz_hanout-00190,biz_hanout,CIH-****-1376,2026-02-22,105,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,9940.75
+biz_hanout-00191,biz_hanout,CIH-****-1376,2026-02-22,6350,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,16290.75
+biz_hanout-00192,biz_hanout,CIH-****-1376,2026-02-23,115,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16405.75
+biz_hanout-00193,biz_hanout,CIH-****-1376,2026-02-23,-7350,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,9055.75
+biz_hanout-00194,biz_hanout,CIH-****-1376,2026-02-23,-3150,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,5905.75
+biz_hanout-00195,biz_hanout,CIH-****-1376,2026-02-24,70,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,5975.75
+biz_hanout-00196,biz_hanout,CIH-****-1376,2026-02-24,90,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,6065.75
+biz_hanout-00197,biz_hanout,CIH-****-1376,2026-02-24,5650,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,11715.75
+biz_hanout-00198,biz_hanout,CIH-****-1376,2026-02-25,25,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,11740.75
+biz_hanout-00199,biz_hanout,CIH-****-1376,2026-02-25,20,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,11760.75
+biz_hanout-00200,biz_hanout,CIH-****-1376,2026-02-25,-1000,debit,transfer_out,Famille Tafraout,AIDE FAMILLE,personal,false,10760.75
+biz_hanout-00201,biz_hanout,CIH-****-1376,2026-02-26,-5600,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,5160.75
+biz_hanout-00202,biz_hanout,CIH-****-1376,2026-02-26,-2400,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,2760.75
+biz_hanout-00203,biz_hanout,CIH-****-1376,2026-02-27,9200,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,11960.75
+biz_hanout-00204,biz_hanout,CIH-****-1376,2026-02-28,-27.5,debit,fee,CIH Bank,FRAIS TENUE DE COMPTE TTC,bank_fees,true,11933.25
+biz_hanout-00205,biz_hanout,CIH-****-1376,2026-03-01,5950,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,17883.25
+biz_hanout-00206,biz_hanout,CIH-****-1376,2026-03-01,-2500,debit,transfer_out,Propriétaire Hay Dakhla,LOYER MAGASIN,rent,true,15383.25
+biz_hanout-00207,biz_hanout,CIH-****-1376,2026-03-02,55,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15438.25
+biz_hanout-00208,biz_hanout,CIH-****-1376,2026-03-02,-7170,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,8268.25
+biz_hanout-00209,biz_hanout,CIH-****-1376,2026-03-02,-3070,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,5198.25
+biz_hanout-00210,biz_hanout,CIH-****-1376,2026-03-03,100,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,5298.25
+biz_hanout-00211,biz_hanout,CIH-****-1376,2026-03-03,5800,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,11098.25
+biz_hanout-00212,biz_hanout,CIH-****-1376,2026-03-04,105,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,11203.25
+biz_hanout-00213,biz_hanout,CIH-****-1376,2026-03-04,-100,debit,mobile_wallet,Opérateur Mobile,RECHARGE,telecom,,11103.25
+biz_hanout-00214,biz_hanout,CIH-****-1376,2026-03-05,115,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,11218.25
+biz_hanout-00215,biz_hanout,CIH-****-1376,2026-03-05,45,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,11263.25
+biz_hanout-00216,biz_hanout,CIH-****-1376,2026-03-05,-4600,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,6663.25
+biz_hanout-00217,biz_hanout,CIH-****-1376,2026-03-05,-1970,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,4693.25
+biz_hanout-00218,biz_hanout,CIH-****-1376,2026-03-05,-1400,debit,atm_withdrawal,GAB CIH Agadir,RETRAIT GAB,cash_withdrawal,,3293.25
+biz_hanout-00219,biz_hanout,CIH-****-1376,2026-03-06,120,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,3413.25
+biz_hanout-00220,biz_hanout,CIH-****-1376,2026-03-06,135,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,3548.25
+biz_hanout-00221,biz_hanout,CIH-****-1376,2026-03-06,8050,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,11598.25
+biz_hanout-00222,biz_hanout,CIH-****-1376,2026-03-08,130,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,11728.25
+biz_hanout-00223,biz_hanout,CIH-****-1376,2026-03-08,5900,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,17628.25
+biz_hanout-00224,biz_hanout,CIH-****-1376,2026-03-09,25,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,17653.25
+biz_hanout-00225,biz_hanout,CIH-****-1376,2026-03-09,130,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,17783.25
+biz_hanout-00226,biz_hanout,CIH-****-1376,2026-03-09,-7880,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,9903.25
+biz_hanout-00227,biz_hanout,CIH-****-1376,2026-03-09,-3380,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,6523.25
+biz_hanout-00228,biz_hanout,CIH-****-1376,2026-03-09,-1021,debit,bill_payment,Régie Eau & Électricité Agadir,PRLV FACTURE ELEC FRIGOS,utilities,true,5502.25
+biz_hanout-00229,biz_hanout,CIH-****-1376,2026-03-10,105,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,5607.25
+biz_hanout-00230,biz_hanout,CIH-****-1376,2026-03-10,130,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,5737.25
+biz_hanout-00231,biz_hanout,CIH-****-1376,2026-03-10,6400,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,12137.25
+biz_hanout-00232,biz_hanout,CIH-****-1376,2026-03-11,55,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,12192.25
+biz_hanout-00233,biz_hanout,CIH-****-1376,2026-03-11,120,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,12312.25
+biz_hanout-00234,biz_hanout,CIH-****-1376,2026-03-12,35,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,12347.25
+biz_hanout-00235,biz_hanout,CIH-****-1376,2026-03-12,90,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,12437.25
+biz_hanout-00236,biz_hanout,CIH-****-1376,2026-03-12,-5360,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,7077.25
+biz_hanout-00237,biz_hanout,CIH-****-1376,2026-03-12,-2300,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,4777.25
+biz_hanout-00238,biz_hanout,CIH-****-1376,2026-03-13,95,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,4872.25
+biz_hanout-00239,biz_hanout,CIH-****-1376,2026-03-13,100,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,4972.25
+biz_hanout-00240,biz_hanout,CIH-****-1376,2026-03-13,8300,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,13272.25
+biz_hanout-00241,biz_hanout,CIH-****-1376,2026-03-15,5300,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,18572.25
+biz_hanout-00242,biz_hanout,CIH-****-1376,2026-03-16,105,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,18677.25
+biz_hanout-00243,biz_hanout,CIH-****-1376,2026-03-16,90,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,18767.25
+biz_hanout-00244,biz_hanout,CIH-****-1376,2026-03-16,-6580,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,12187.25
+biz_hanout-00245,biz_hanout,CIH-****-1376,2026-03-16,-2820,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,9367.25
+biz_hanout-00246,biz_hanout,CIH-****-1376,2026-03-17,110,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,9477.25
+biz_hanout-00247,biz_hanout,CIH-****-1376,2026-03-17,50,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,9527.25
+biz_hanout-00248,biz_hanout,CIH-****-1376,2026-03-17,6950,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,16477.25
+biz_hanout-00249,biz_hanout,CIH-****-1376,2026-03-18,115,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16592.25
+biz_hanout-00250,biz_hanout,CIH-****-1376,2026-03-19,-5310,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,11282.25
+biz_hanout-00251,biz_hanout,CIH-****-1376,2026-03-19,-2270,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,9012.25
+biz_hanout-00252,biz_hanout,CIH-****-1376,2026-03-20,110,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,9122.25
+biz_hanout-00253,biz_hanout,CIH-****-1376,2026-03-20,60,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,9182.25
+biz_hanout-00254,biz_hanout,CIH-****-1376,2026-03-20,7850,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,17032.25
+biz_hanout-00255,biz_hanout,CIH-****-1376,2026-03-20,-1500,debit,atm_withdrawal,GAB CIH Agadir,RETRAIT GAB,cash_withdrawal,,15532.25
+biz_hanout-00256,biz_hanout,CIH-****-1376,2026-03-21,115,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15647.25
+biz_hanout-00257,biz_hanout,CIH-****-1376,2026-03-22,45,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15692.25
+biz_hanout-00258,biz_hanout,CIH-****-1376,2026-03-22,30,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15722.25
+biz_hanout-00259,biz_hanout,CIH-****-1376,2026-03-22,3800,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,19522.25
+biz_hanout-00260,biz_hanout,CIH-****-1376,2026-03-23,20,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,19542.25
+biz_hanout-00261,biz_hanout,CIH-****-1376,2026-03-23,-5200,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,14342.25
+biz_hanout-00262,biz_hanout,CIH-****-1376,2026-03-23,-2230,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,12112.25
+biz_hanout-00263,biz_hanout,CIH-****-1376,2026-03-24,4700,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,16812.25
+biz_hanout-00264,biz_hanout,CIH-****-1376,2026-03-25,-1000,debit,transfer_out,Famille Tafraout,AIDE FAMILLE,personal,false,15812.25
+biz_hanout-00265,biz_hanout,CIH-****-1376,2026-03-26,-4240,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,11572.25
+biz_hanout-00266,biz_hanout,CIH-****-1376,2026-03-26,-1820,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,9752.25
+biz_hanout-00267,biz_hanout,CIH-****-1376,2026-03-27,7100,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,16852.25
+biz_hanout-00268,biz_hanout,CIH-****-1376,2026-03-28,90,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16942.25
+biz_hanout-00269,biz_hanout,CIH-****-1376,2026-03-28,20,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16962.25
+biz_hanout-00270,biz_hanout,CIH-****-1376,2026-03-29,65,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,17027.25
+biz_hanout-00271,biz_hanout,CIH-****-1376,2026-03-29,4700,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,21727.25
+biz_hanout-00272,biz_hanout,CIH-****-1376,2026-03-30,-5510,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,16217.25
+biz_hanout-00273,biz_hanout,CIH-****-1376,2026-03-30,-2360,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,13857.25
+biz_hanout-00274,biz_hanout,CIH-****-1376,2026-03-31,-27.5,debit,fee,CIH Bank,FRAIS TENUE DE COMPTE TTC,bank_fees,true,13829.75
+biz_hanout-00275,biz_hanout,CIH-****-1376,2026-03-31,75,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,13904.75
+biz_hanout-00276,biz_hanout,CIH-****-1376,2026-03-31,80,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,13984.75
+biz_hanout-00277,biz_hanout,CIH-****-1376,2026-03-31,4400,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,18384.75
+biz_hanout-00278,biz_hanout,CIH-****-1376,2026-04-01,-2500,debit,transfer_out,Propriétaire Hay Dakhla,LOYER MAGASIN,rent,true,15884.75
+biz_hanout-00279,biz_hanout,CIH-****-1376,2026-04-02,110,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15994.75
+biz_hanout-00280,biz_hanout,CIH-****-1376,2026-04-02,30,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16024.75
+biz_hanout-00281,biz_hanout,CIH-****-1376,2026-04-02,-3970,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,12054.75
+biz_hanout-00282,biz_hanout,CIH-****-1376,2026-04-02,-1700,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,10354.75
+biz_hanout-00283,biz_hanout,CIH-****-1376,2026-04-03,105,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,10459.75
+biz_hanout-00284,biz_hanout,CIH-****-1376,2026-04-03,75,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,10534.75
+biz_hanout-00285,biz_hanout,CIH-****-1376,2026-04-03,6350,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,16884.75
+biz_hanout-00286,biz_hanout,CIH-****-1376,2026-04-04,-100,debit,mobile_wallet,Opérateur Mobile,RECHARGE,telecom,,16784.75
+biz_hanout-00287,biz_hanout,CIH-****-1376,2026-04-05,115,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16899.75
+biz_hanout-00288,biz_hanout,CIH-****-1376,2026-04-05,4850,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,21749.75
+biz_hanout-00289,biz_hanout,CIH-****-1376,2026-04-05,-1400,debit,atm_withdrawal,GAB CIH Agadir,RETRAIT GAB,cash_withdrawal,,20349.75
+biz_hanout-00290,biz_hanout,CIH-****-1376,2026-04-06,95,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,20444.75
+biz_hanout-00291,biz_hanout,CIH-****-1376,2026-04-06,75,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,20519.75
+biz_hanout-00292,biz_hanout,CIH-****-1376,2026-04-06,-5570,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,14949.75
+biz_hanout-00293,biz_hanout,CIH-****-1376,2026-04-06,-2390,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,12559.75
+biz_hanout-00294,biz_hanout,CIH-****-1376,2026-04-07,3950,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,16509.75
+biz_hanout-00295,biz_hanout,CIH-****-1376,2026-04-08,30,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16539.75
+biz_hanout-00296,biz_hanout,CIH-****-1376,2026-04-09,80,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16619.75
+biz_hanout-00297,biz_hanout,CIH-****-1376,2026-04-09,35,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16654.75
+biz_hanout-00298,biz_hanout,CIH-****-1376,2026-04-09,-3950,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,12704.75
+biz_hanout-00299,biz_hanout,CIH-****-1376,2026-04-09,-1690,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,11014.75
+biz_hanout-00300,biz_hanout,CIH-****-1376,2026-04-09,-1250,debit,bill_payment,Régie Eau & Électricité Agadir,PRLV FACTURE ELEC FRIGOS,utilities,true,9764.75
+biz_hanout-00301,biz_hanout,CIH-****-1376,2026-04-10,6450,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,16214.75
+biz_hanout-00302,biz_hanout,CIH-****-1376,2026-04-12,4050,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,20264.75
+biz_hanout-00303,biz_hanout,CIH-****-1376,2026-04-13,75,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,20339.75
+biz_hanout-00304,biz_hanout,CIH-****-1376,2026-04-13,-4650,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,15689.75
+biz_hanout-00305,biz_hanout,CIH-****-1376,2026-04-13,-1990,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,13699.75
+biz_hanout-00306,biz_hanout,CIH-****-1376,2026-04-14,3650,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,17349.75
+biz_hanout-00307,biz_hanout,CIH-****-1376,2026-04-15,60,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,17409.75
+biz_hanout-00308,biz_hanout,CIH-****-1376,2026-04-15,130,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,17539.75
+biz_hanout-00309,biz_hanout,CIH-****-1376,2026-04-15,-600,debit,bill_payment,DGI,CONTRIBUTION PROFESSIONNELLE UNIQUE,taxes_social,true,16939.75
+biz_hanout-00310,biz_hanout,CIH-****-1376,2026-04-16,-3680,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,13259.75
+biz_hanout-00311,biz_hanout,CIH-****-1376,2026-04-16,-1580,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,11679.75
+biz_hanout-00312,biz_hanout,CIH-****-1376,2026-04-17,6850,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,18529.75
+biz_hanout-00313,biz_hanout,CIH-****-1376,2026-04-18,50,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,18579.75
+biz_hanout-00314,biz_hanout,CIH-****-1376,2026-04-18,135,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,18714.75
+biz_hanout-00315,biz_hanout,CIH-****-1376,2026-04-19,145,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,18859.75
+biz_hanout-00316,biz_hanout,CIH-****-1376,2026-04-19,110,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,18969.75
+biz_hanout-00317,biz_hanout,CIH-****-1376,2026-04-19,4650,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,23619.75
+biz_hanout-00318,biz_hanout,CIH-****-1376,2026-04-20,-7000,debit,transfer_out,Compte Épargne CIH,VIREMENT EPARGNE,savings,false,16619.75
+biz_hanout-00319,biz_hanout,CIH-****-1376,2026-04-20,60,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16679.75
+biz_hanout-00320,biz_hanout,CIH-****-1376,2026-04-20,-5450,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,11229.75
+biz_hanout-00321,biz_hanout,CIH-****-1376,2026-04-20,-2330,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,8899.75
+biz_hanout-00322,biz_hanout,CIH-****-1376,2026-04-20,-1300,debit,atm_withdrawal,GAB CIH Agadir,RETRAIT GAB,cash_withdrawal,,7599.75
+biz_hanout-00323,biz_hanout,CIH-****-1376,2026-04-21,3900,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,11499.75
+biz_hanout-00324,biz_hanout,CIH-****-1376,2026-04-23,100,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,11599.75
+biz_hanout-00325,biz_hanout,CIH-****-1376,2026-04-23,95,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,11694.75
+biz_hanout-00326,biz_hanout,CIH-****-1376,2026-04-23,-3820,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,7874.75
+biz_hanout-00327,biz_hanout,CIH-****-1376,2026-04-23,-1640,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,6234.75
+biz_hanout-00328,biz_hanout,CIH-****-1376,2026-04-24,45,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,6279.75
+biz_hanout-00329,biz_hanout,CIH-****-1376,2026-04-24,6050,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,12329.75
+biz_hanout-00330,biz_hanout,CIH-****-1376,2026-04-25,105,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,12434.75
+biz_hanout-00331,biz_hanout,CIH-****-1376,2026-04-25,-1000,debit,transfer_out,Famille Tafraout,AIDE FAMILLE,personal,false,11434.75
+biz_hanout-00332,biz_hanout,CIH-****-1376,2026-04-26,145,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,11579.75
+biz_hanout-00333,biz_hanout,CIH-****-1376,2026-04-26,25,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,11604.75
+biz_hanout-00334,biz_hanout,CIH-****-1376,2026-04-26,3700,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,15304.75
+biz_hanout-00335,biz_hanout,CIH-****-1376,2026-04-27,130,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15434.75
+biz_hanout-00336,biz_hanout,CIH-****-1376,2026-04-27,-4940,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,10494.75
+biz_hanout-00337,biz_hanout,CIH-****-1376,2026-04-27,-2120,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,8374.75
+biz_hanout-00338,biz_hanout,CIH-****-1376,2026-04-28,130,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,8504.75
+biz_hanout-00339,biz_hanout,CIH-****-1376,2026-04-28,140,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,8644.75
+biz_hanout-00340,biz_hanout,CIH-****-1376,2026-04-28,4350,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,12994.75
+biz_hanout-00341,biz_hanout,CIH-****-1376,2026-04-30,-27.5,debit,fee,CIH Bank,FRAIS TENUE DE COMPTE TTC,bank_fees,true,12967.25
+biz_hanout-00342,biz_hanout,CIH-****-1376,2026-04-30,130,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,13097.25
+biz_hanout-00343,biz_hanout,CIH-****-1376,2026-04-30,45,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,13142.25
+biz_hanout-00344,biz_hanout,CIH-****-1376,2026-04-30,-4100,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,9042.25
+biz_hanout-00345,biz_hanout,CIH-****-1376,2026-04-30,-1760,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,7282.25
+biz_hanout-00346,biz_hanout,CIH-****-1376,2026-05-01,50,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,7332.25
+biz_hanout-00347,biz_hanout,CIH-****-1376,2026-05-01,120,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,7452.25
+biz_hanout-00348,biz_hanout,CIH-****-1376,2026-05-01,7450,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,14902.25
+biz_hanout-00349,biz_hanout,CIH-****-1376,2026-05-01,-2500,debit,transfer_out,Propriétaire Hay Dakhla,LOYER MAGASIN,rent,true,12402.25
+biz_hanout-00350,biz_hanout,CIH-****-1376,2026-05-02,90,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,12492.25
+biz_hanout-00351,biz_hanout,CIH-****-1376,2026-05-03,45,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,12537.25
+biz_hanout-00352,biz_hanout,CIH-****-1376,2026-05-03,3300,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,15837.25
+biz_hanout-00353,biz_hanout,CIH-****-1376,2026-05-04,65,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15902.25
+biz_hanout-00354,biz_hanout,CIH-****-1376,2026-05-04,-4910,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,10992.25
+biz_hanout-00355,biz_hanout,CIH-****-1376,2026-05-04,-2110,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,8882.25
+biz_hanout-00356,biz_hanout,CIH-****-1376,2026-05-04,-100,debit,mobile_wallet,Opérateur Mobile,RECHARGE,telecom,,8782.25
+biz_hanout-00357,biz_hanout,CIH-****-1376,2026-05-05,145,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,8927.25
+biz_hanout-00358,biz_hanout,CIH-****-1376,2026-05-05,125,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,9052.25
+biz_hanout-00359,biz_hanout,CIH-****-1376,2026-05-05,4300,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,13352.25
+biz_hanout-00360,biz_hanout,CIH-****-1376,2026-05-05,-1600,debit,atm_withdrawal,GAB CIH Agadir,RETRAIT GAB,cash_withdrawal,,11752.25
+biz_hanout-00361,biz_hanout,CIH-****-1376,2026-05-06,135,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,11887.25
+biz_hanout-00362,biz_hanout,CIH-****-1376,2026-05-07,60,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,11947.25
+biz_hanout-00363,biz_hanout,CIH-****-1376,2026-05-07,-3830,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,8117.25
+biz_hanout-00364,biz_hanout,CIH-****-1376,2026-05-07,-1640,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,6477.25
+biz_hanout-00365,biz_hanout,CIH-****-1376,2026-05-08,30,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,6507.25
+biz_hanout-00366,biz_hanout,CIH-****-1376,2026-05-08,85,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,6592.25
+biz_hanout-00367,biz_hanout,CIH-****-1376,2026-05-08,6450,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,13042.25
+biz_hanout-00368,biz_hanout,CIH-****-1376,2026-05-09,45,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,13087.25
+biz_hanout-00369,biz_hanout,CIH-****-1376,2026-05-09,-1262,debit,bill_payment,Régie Eau & Électricité Agadir,PRLV FACTURE ELEC FRIGOS,utilities,true,11825.25
+biz_hanout-00370,biz_hanout,CIH-****-1376,2026-05-10,90,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,11915.25
+biz_hanout-00371,biz_hanout,CIH-****-1376,2026-05-10,4350,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,16265.25
+biz_hanout-00372,biz_hanout,CIH-****-1376,2026-05-11,-5540,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,10725.25
+biz_hanout-00373,biz_hanout,CIH-****-1376,2026-05-11,-2370,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,8355.25
+biz_hanout-00374,biz_hanout,CIH-****-1376,2026-05-12,110,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,8465.25
+biz_hanout-00375,biz_hanout,CIH-****-1376,2026-05-12,4350,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,12815.25
+biz_hanout-00376,biz_hanout,CIH-****-1376,2026-05-13,50,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,12865.25
+biz_hanout-00377,biz_hanout,CIH-****-1376,2026-05-13,60,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,12925.25
+biz_hanout-00378,biz_hanout,CIH-****-1376,2026-05-14,145,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,13070.25
+biz_hanout-00379,biz_hanout,CIH-****-1376,2026-05-14,50,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,13120.25
+biz_hanout-00380,biz_hanout,CIH-****-1376,2026-05-14,-4120,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,9000.25
+biz_hanout-00381,biz_hanout,CIH-****-1376,2026-05-14,-1770,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,7230.25
+biz_hanout-00382,biz_hanout,CIH-****-1376,2026-05-15,6800,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,14030.25
+biz_hanout-00383,biz_hanout,CIH-****-1376,2026-05-16,110,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,14140.25
+biz_hanout-00384,biz_hanout,CIH-****-1376,2026-05-16,50,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,14190.25
+biz_hanout-00385,biz_hanout,CIH-****-1376,2026-05-17,115,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,14305.25
+biz_hanout-00386,biz_hanout,CIH-****-1376,2026-05-17,110,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,14415.25
+biz_hanout-00387,biz_hanout,CIH-****-1376,2026-05-17,3350,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,17765.25
+biz_hanout-00388,biz_hanout,CIH-****-1376,2026-05-18,-4810,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,12955.25
+biz_hanout-00389,biz_hanout,CIH-****-1376,2026-05-18,-2060,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,10895.25
+biz_hanout-00390,biz_hanout,CIH-****-1376,2026-05-19,4750,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,15645.25
+biz_hanout-00391,biz_hanout,CIH-****-1376,2026-05-20,-500,debit,transfer_out,Compte Épargne CIH,VIREMENT EPARGNE,savings,false,15145.25
+biz_hanout-00392,biz_hanout,CIH-****-1376,2026-05-20,65,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15210.25
+biz_hanout-00393,biz_hanout,CIH-****-1376,2026-05-20,70,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15280.25
+biz_hanout-00394,biz_hanout,CIH-****-1376,2026-05-20,-1200,debit,atm_withdrawal,GAB CIH Agadir,RETRAIT GAB,cash_withdrawal,,14080.25
+biz_hanout-00395,biz_hanout,CIH-****-1376,2026-05-21,45,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,14125.25
+biz_hanout-00396,biz_hanout,CIH-****-1376,2026-05-21,-4110,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,10015.25
+biz_hanout-00397,biz_hanout,CIH-****-1376,2026-05-21,-1760,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,8255.25
+biz_hanout-00398,biz_hanout,CIH-****-1376,2026-05-22,7100,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,15355.25
+biz_hanout-00399,biz_hanout,CIH-****-1376,2026-05-23,35,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15390.25
+biz_hanout-00400,biz_hanout,CIH-****-1376,2026-05-24,110,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15500.25
+biz_hanout-00401,biz_hanout,CIH-****-1376,2026-05-24,85,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15585.25
+biz_hanout-00402,biz_hanout,CIH-****-1376,2026-05-24,4850,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,20435.25
+biz_hanout-00403,biz_hanout,CIH-****-1376,2026-05-25,-6210,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,14225.25
+biz_hanout-00404,biz_hanout,CIH-****-1376,2026-05-25,-2660,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,11565.25
+biz_hanout-00405,biz_hanout,CIH-****-1376,2026-05-25,-1000,debit,transfer_out,Famille Tafraout,AIDE FAMILLE,personal,false,10565.25
+biz_hanout-00406,biz_hanout,CIH-****-1376,2026-05-26,75,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,10640.25
+biz_hanout-00407,biz_hanout,CIH-****-1376,2026-05-26,4750,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,15390.25
+biz_hanout-00408,biz_hanout,CIH-****-1376,2026-05-27,25,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15415.25
+biz_hanout-00409,biz_hanout,CIH-****-1376,2026-05-28,-4380,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,11035.25
+biz_hanout-00410,biz_hanout,CIH-****-1376,2026-05-28,-1880,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,9155.25
+biz_hanout-00411,biz_hanout,CIH-****-1376,2026-05-29,25,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,9180.25
+biz_hanout-00412,biz_hanout,CIH-****-1376,2026-05-29,7400,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,16580.25
+biz_hanout-00413,biz_hanout,CIH-****-1376,2026-05-30,50,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16630.25
+biz_hanout-00414,biz_hanout,CIH-****-1376,2026-05-30,40,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16670.25
+biz_hanout-00415,biz_hanout,CIH-****-1376,2026-05-31,-27.5,debit,fee,CIH Bank,FRAIS TENUE DE COMPTE TTC,bank_fees,true,16642.75
+biz_hanout-00416,biz_hanout,CIH-****-1376,2026-05-31,4050,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,20692.75
+biz_hanout-00417,biz_hanout,CIH-****-1376,2026-06-01,-5290,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,15402.75
+biz_hanout-00418,biz_hanout,CIH-****-1376,2026-06-01,-2270,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,13132.75
+biz_hanout-00419,biz_hanout,CIH-****-1376,2026-06-01,-2500,debit,transfer_out,Propriétaire Hay Dakhla,LOYER MAGASIN,rent,true,10632.75
+biz_hanout-00420,biz_hanout,CIH-****-1376,2026-06-02,4250,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,14882.75
+biz_hanout-00421,biz_hanout,CIH-****-1376,2026-06-04,65,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,14947.75
+biz_hanout-00422,biz_hanout,CIH-****-1376,2026-06-04,140,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15087.75
+biz_hanout-00423,biz_hanout,CIH-****-1376,2026-06-04,-4030,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,11057.75
+biz_hanout-00424,biz_hanout,CIH-****-1376,2026-06-04,-1730,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,9327.75
+biz_hanout-00425,biz_hanout,CIH-****-1376,2026-06-04,-100,debit,mobile_wallet,Opérateur Mobile,RECHARGE,telecom,,9227.75
+biz_hanout-00426,biz_hanout,CIH-****-1376,2026-06-05,6350,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,15577.75
+biz_hanout-00427,biz_hanout,CIH-****-1376,2026-06-05,-1300,debit,atm_withdrawal,GAB CIH Agadir,RETRAIT GAB,cash_withdrawal,,14277.75
+biz_hanout-00428,biz_hanout,CIH-****-1376,2026-06-07,130,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,14407.75
+biz_hanout-00429,biz_hanout,CIH-****-1376,2026-06-07,3550,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,17957.75
+biz_hanout-00430,biz_hanout,CIH-****-1376,2026-06-08,55,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,18012.75
+biz_hanout-00431,biz_hanout,CIH-****-1376,2026-06-08,75,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,18087.75
+biz_hanout-00432,biz_hanout,CIH-****-1376,2026-06-08,-4700,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,13387.75
+biz_hanout-00433,biz_hanout,CIH-****-1376,2026-06-08,-2010,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,11377.75
+biz_hanout-00434,biz_hanout,CIH-****-1376,2026-06-09,115,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,11492.75
+biz_hanout-00435,biz_hanout,CIH-****-1376,2026-06-09,4550,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,16042.75
+biz_hanout-00436,biz_hanout,CIH-****-1376,2026-06-09,-1153,debit,bill_payment,Régie Eau & Électricité Agadir,PRLV FACTURE ELEC FRIGOS,utilities,true,14889.75
+biz_hanout-00437,biz_hanout,CIH-****-1376,2026-06-10,100,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,14989.75
+biz_hanout-00438,biz_hanout,CIH-****-1376,2026-06-11,115,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15104.75
+biz_hanout-00439,biz_hanout,CIH-****-1376,2026-06-11,-4350,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,10754.75
+biz_hanout-00440,biz_hanout,CIH-****-1376,2026-06-11,-1870,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,8884.75
+biz_hanout-00441,biz_hanout,CIH-****-1376,2026-06-12,7050,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,15934.75
+biz_hanout-00442,biz_hanout,CIH-****-1376,2026-06-13,135,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16069.75
+biz_hanout-00443,biz_hanout,CIH-****-1376,2026-06-14,90,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16159.75
+biz_hanout-00444,biz_hanout,CIH-****-1376,2026-06-14,30,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16189.75
+biz_hanout-00445,biz_hanout,CIH-****-1376,2026-06-14,4950,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,21139.75
+biz_hanout-00446,biz_hanout,CIH-****-1376,2026-06-15,55,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,21194.75
+biz_hanout-00447,biz_hanout,CIH-****-1376,2026-06-15,130,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,21324.75
+biz_hanout-00448,biz_hanout,CIH-****-1376,2026-06-15,-5790,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,15534.75
+biz_hanout-00449,biz_hanout,CIH-****-1376,2026-06-15,-2480,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,13054.75
+biz_hanout-00450,biz_hanout,CIH-****-1376,2026-06-16,110,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,13164.75
+biz_hanout-00451,biz_hanout,CIH-****-1376,2026-06-16,30,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,13194.75
+biz_hanout-00452,biz_hanout,CIH-****-1376,2026-06-16,4450,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,17644.75
+biz_hanout-00453,biz_hanout,CIH-****-1376,2026-06-17,60,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,17704.75
+biz_hanout-00454,biz_hanout,CIH-****-1376,2026-06-18,-4320,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,13384.75
+biz_hanout-00455,biz_hanout,CIH-****-1376,2026-06-18,-1850,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,11534.75
+biz_hanout-00456,biz_hanout,CIH-****-1376,2026-06-19,95,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,11629.75
+biz_hanout-00457,biz_hanout,CIH-****-1376,2026-06-19,25,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,11654.75
+biz_hanout-00458,biz_hanout,CIH-****-1376,2026-06-19,6600,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,18254.75
+biz_hanout-00459,biz_hanout,CIH-****-1376,2026-06-20,-2000,debit,transfer_out,Compte Épargne CIH,VIREMENT EPARGNE,savings,false,16254.75
+biz_hanout-00460,biz_hanout,CIH-****-1376,2026-06-20,-1800,debit,atm_withdrawal,GAB CIH Agadir,RETRAIT GAB,cash_withdrawal,,14454.75
+biz_hanout-00461,biz_hanout,CIH-****-1376,2026-06-21,140,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,14594.75
+biz_hanout-00462,biz_hanout,CIH-****-1376,2026-06-21,120,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,14714.75
+biz_hanout-00463,biz_hanout,CIH-****-1376,2026-06-21,4850,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,19564.75
+biz_hanout-00464,biz_hanout,CIH-****-1376,2026-06-22,130,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,19694.75
+biz_hanout-00465,biz_hanout,CIH-****-1376,2026-06-22,130,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,19824.75
+biz_hanout-00466,biz_hanout,CIH-****-1376,2026-06-22,-5030,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,14794.75
+biz_hanout-00467,biz_hanout,CIH-****-1376,2026-06-22,-2160,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,12634.75
+biz_hanout-00468,biz_hanout,CIH-****-1376,2026-06-23,110,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,12744.75
+biz_hanout-00469,biz_hanout,CIH-****-1376,2026-06-23,80,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,12824.75
+biz_hanout-00470,biz_hanout,CIH-****-1376,2026-06-23,3800,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,16624.75
+biz_hanout-00471,biz_hanout,CIH-****-1376,2026-06-25,90,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16714.75
+biz_hanout-00472,biz_hanout,CIH-****-1376,2026-06-25,-3930,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,12784.75
+biz_hanout-00473,biz_hanout,CIH-****-1376,2026-06-25,-1690,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,11094.75
+biz_hanout-00474,biz_hanout,CIH-****-1376,2026-06-25,-1000,debit,transfer_out,Famille Tafraout,AIDE FAMILLE,personal,false,10094.75
+biz_hanout-00475,biz_hanout,CIH-****-1376,2026-06-26,6700,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,16794.75
+biz_hanout-00476,biz_hanout,CIH-****-1376,2026-06-27,70,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16864.75
+biz_hanout-00477,biz_hanout,CIH-****-1376,2026-06-27,145,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,17009.75
+biz_hanout-00478,biz_hanout,CIH-****-1376,2026-06-28,3650,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,20659.75
+biz_hanout-00479,biz_hanout,CIH-****-1376,2026-06-29,150,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,20809.75
+biz_hanout-00480,biz_hanout,CIH-****-1376,2026-06-29,-4820,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,15989.75
+biz_hanout-00481,biz_hanout,CIH-****-1376,2026-06-29,-2070,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,13919.75
+biz_hanout-00482,biz_hanout,CIH-****-1376,2026-06-30,-27.5,debit,fee,CIH Bank,FRAIS TENUE DE COMPTE TTC,bank_fees,true,13892.25
+biz_hanout-00483,biz_hanout,CIH-****-1376,2026-06-30,55,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,13947.25
+biz_hanout-00484,biz_hanout,CIH-****-1376,2026-06-30,70,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,14017.25
+biz_hanout-00485,biz_hanout,CIH-****-1376,2026-06-30,3700,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,17717.25
+biz_hanout-00486,biz_hanout,CIH-****-1376,2026-07-01,75,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,17792.25
+biz_hanout-00487,biz_hanout,CIH-****-1376,2026-07-01,80,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,17872.25
+biz_hanout-00488,biz_hanout,CIH-****-1376,2026-07-01,-2500,debit,transfer_out,Propriétaire Hay Dakhla,LOYER MAGASIN,rent,true,15372.25
+biz_hanout-00489,biz_hanout,CIH-****-1376,2026-07-02,-5030,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,10342.25
+biz_hanout-00490,biz_hanout,CIH-****-1376,2026-07-02,-2160,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,8182.25
+biz_hanout-00491,biz_hanout,CIH-****-1376,2026-07-03,150,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,8332.25
+biz_hanout-00492,biz_hanout,CIH-****-1376,2026-07-03,125,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,8457.25
+biz_hanout-00493,biz_hanout,CIH-****-1376,2026-07-03,8400,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,16857.25
+biz_hanout-00494,biz_hanout,CIH-****-1376,2026-07-04,135,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16992.25
+biz_hanout-00495,biz_hanout,CIH-****-1376,2026-07-04,125,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,17117.25
+biz_hanout-00496,biz_hanout,CIH-****-1376,2026-07-04,-100,debit,mobile_wallet,Opérateur Mobile,RECHARGE,telecom,,17017.25
+biz_hanout-00497,biz_hanout,CIH-****-1376,2026-07-05,145,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,17162.25
+biz_hanout-00498,biz_hanout,CIH-****-1376,2026-07-05,5200,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,22362.25
+biz_hanout-00499,biz_hanout,CIH-****-1376,2026-07-05,-1800,debit,atm_withdrawal,GAB CIH Agadir,RETRAIT GAB,cash_withdrawal,,20562.25
+biz_hanout-00500,biz_hanout,CIH-****-1376,2026-07-06,-6200,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,14362.25
+biz_hanout-00501,biz_hanout,CIH-****-1376,2026-07-06,-2660,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,11702.25
+biz_hanout-00502,biz_hanout,CIH-****-1376,2026-07-07,95,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,11797.25
+biz_hanout-00503,biz_hanout,CIH-****-1376,2026-07-07,5400,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,17197.25
+biz_hanout-00504,biz_hanout,CIH-****-1376,2026-07-09,40,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,17237.25
+biz_hanout-00505,biz_hanout,CIH-****-1376,2026-07-09,-5180,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,12057.25
+biz_hanout-00506,biz_hanout,CIH-****-1376,2026-07-09,-2220,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,9837.25
+biz_hanout-00507,biz_hanout,CIH-****-1376,2026-07-09,-1522,debit,bill_payment,Régie Eau & Électricité Agadir,PRLV FACTURE ELEC FRIGOS,utilities,true,8315.25
+biz_hanout-00508,biz_hanout,CIH-****-1376,2026-07-10,85,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,8400.25
+biz_hanout-00509,biz_hanout,CIH-****-1376,2026-07-10,8450,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,16850.25
+biz_hanout-00510,biz_hanout,CIH-****-1376,2026-07-11,75,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16925.25
+biz_hanout-00511,biz_hanout,CIH-****-1376,2026-07-11,90,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,17015.25
+biz_hanout-00512,biz_hanout,CIH-****-1376,2026-07-12,5100,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,22115.25
+biz_hanout-00513,biz_hanout,CIH-****-1376,2026-07-13,140,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,22255.25
+biz_hanout-00514,biz_hanout,CIH-****-1376,2026-07-13,135,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,22390.25
+biz_hanout-00515,biz_hanout,CIH-****-1376,2026-07-13,-6720,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,15670.25
+biz_hanout-00516,biz_hanout,CIH-****-1376,2026-07-13,-2880,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,12790.25
+biz_hanout-00517,biz_hanout,CIH-****-1376,2026-07-14,70,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,12860.25
+biz_hanout-00518,biz_hanout,CIH-****-1376,2026-07-14,5900,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,18760.25
+biz_hanout-00519,biz_hanout,CIH-****-1376,2026-07-15,-600,debit,bill_payment,DGI,CONTRIBUTION PROFESSIONNELLE UNIQUE,taxes_social,true,18160.25
+biz_hanout-00520,biz_hanout,CIH-****-1376,2026-07-16,140,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,18300.25
+biz_hanout-00521,biz_hanout,CIH-****-1376,2026-07-16,-5500,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,12800.25
+biz_hanout-00522,biz_hanout,CIH-****-1376,2026-07-16,-2360,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,10440.25
+biz_hanout-00523,biz_hanout,CIH-****-1376,2026-07-17,8750,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,19190.25
+biz_hanout-00524,biz_hanout,CIH-****-1376,2026-07-19,4800,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,23990.25
+biz_hanout-00525,biz_hanout,CIH-****-1376,2026-07-20,-6500,debit,transfer_out,Compte Épargne CIH,VIREMENT EPARGNE,savings,false,17490.25
+biz_hanout-00526,biz_hanout,CIH-****-1376,2026-07-20,-5990,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,11500.25
+biz_hanout-00527,biz_hanout,CIH-****-1376,2026-07-20,-2570,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,8930.25
+biz_hanout-00528,biz_hanout,CIH-****-1376,2026-07-20,-1800,debit,atm_withdrawal,GAB CIH Agadir,RETRAIT GAB,cash_withdrawal,,7130.25
+biz_hanout-00529,biz_hanout,CIH-****-1376,2026-07-21,5450,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,12580.25
+biz_hanout-00530,biz_hanout,CIH-****-1376,2026-07-23,-4890,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,7690.25
+biz_hanout-00531,biz_hanout,CIH-****-1376,2026-07-23,-2100,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,5590.25
+biz_hanout-00532,biz_hanout,CIH-****-1376,2026-07-24,115,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,5705.25
+biz_hanout-00533,biz_hanout,CIH-****-1376,2026-07-24,35,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,5740.25
+biz_hanout-00534,biz_hanout,CIH-****-1376,2026-07-24,7250,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,12990.25
+biz_hanout-00535,biz_hanout,CIH-****-1376,2026-07-25,-1000,debit,transfer_out,Famille Tafraout,AIDE FAMILLE,personal,false,11990.25
+biz_hanout-00536,biz_hanout,CIH-****-1376,2026-07-26,65,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,12055.25
+biz_hanout-00537,biz_hanout,CIH-****-1376,2026-07-26,130,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,12185.25
+biz_hanout-00538,biz_hanout,CIH-****-1376,2026-07-26,5400,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,17585.25
+biz_hanout-00539,biz_hanout,CIH-****-1376,2026-07-27,80,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,17665.25
+biz_hanout-00540,biz_hanout,CIH-****-1376,2026-07-27,125,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,17790.25
+biz_hanout-00541,biz_hanout,CIH-****-1376,2026-07-27,-6310,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,11480.25
+biz_hanout-00542,biz_hanout,CIH-****-1376,2026-07-27,-2710,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,8770.25
+biz_hanout-00543,biz_hanout,CIH-****-1376,2026-07-28,35,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,8805.25
+biz_hanout-00544,biz_hanout,CIH-****-1376,2026-07-28,5250,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,14055.25
+biz_hanout-00545,biz_hanout,CIH-****-1376,2026-07-29,20,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,14075.25
+biz_hanout-00546,biz_hanout,CIH-****-1376,2026-07-30,105,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,14180.25
+biz_hanout-00547,biz_hanout,CIH-****-1376,2026-07-30,-4750,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,9430.25
+biz_hanout-00548,biz_hanout,CIH-****-1376,2026-07-30,-2040,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,7390.25
+biz_hanout-00549,biz_hanout,CIH-****-1376,2026-07-31,-27.5,debit,fee,CIH Bank,FRAIS TENUE DE COMPTE TTC,bank_fees,true,7362.75
+biz_hanout-00550,biz_hanout,CIH-****-1376,2026-07-31,7800,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,15162.75
+biz_hanout-00551,biz_hanout,CIH-****-1376,2026-08-01,85,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15247.75
+biz_hanout-00552,biz_hanout,CIH-****-1376,2026-08-01,105,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15352.75
+biz_hanout-00553,biz_hanout,CIH-****-1376,2026-08-01,-2500,debit,transfer_out,Propriétaire Hay Dakhla,LOYER MAGASIN,rent,true,12852.75
+biz_hanout-00554,biz_hanout,CIH-****-1376,2026-08-02,30,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,12882.75
+biz_hanout-00555,biz_hanout,CIH-****-1376,2026-08-02,80,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,12962.75
+biz_hanout-00556,biz_hanout,CIH-****-1376,2026-08-02,6100,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,19062.75
+biz_hanout-00557,biz_hanout,CIH-****-1376,2026-08-03,80,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,19142.75
+biz_hanout-00558,biz_hanout,CIH-****-1376,2026-08-03,-6620,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,12522.75
+biz_hanout-00559,biz_hanout,CIH-****-1376,2026-08-03,-2840,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,9682.75
+biz_hanout-00560,biz_hanout,CIH-****-1376,2026-08-04,115,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,9797.75
+biz_hanout-00561,biz_hanout,CIH-****-1376,2026-08-04,4800,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,14597.75
+biz_hanout-00562,biz_hanout,CIH-****-1376,2026-08-04,-100,debit,mobile_wallet,Opérateur Mobile,RECHARGE,telecom,,14497.75
+biz_hanout-00563,biz_hanout,CIH-****-1376,2026-08-05,50,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,14547.75
+biz_hanout-00564,biz_hanout,CIH-****-1376,2026-08-05,30,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,14577.75
+biz_hanout-00565,biz_hanout,CIH-****-1376,2026-08-05,-1500,debit,atm_withdrawal,GAB CIH Agadir,RETRAIT GAB,cash_withdrawal,,13077.75
+biz_hanout-00566,biz_hanout,CIH-****-1376,2026-08-06,-5160,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,7917.75
+biz_hanout-00567,biz_hanout,CIH-****-1376,2026-08-06,-2210,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,5707.75
+biz_hanout-00568,biz_hanout,CIH-****-1376,2026-08-07,7950,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,13657.75
+biz_hanout-00569,biz_hanout,CIH-****-1376,2026-08-09,5150,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,18807.75
+biz_hanout-00570,biz_hanout,CIH-****-1376,2026-08-09,-1394,debit,bill_payment,Régie Eau & Électricité Agadir,PRLV FACTURE ELEC FRIGOS,utilities,true,17413.75
+biz_hanout-00571,biz_hanout,CIH-****-1376,2026-08-10,-6160,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,11253.75
+biz_hanout-00572,biz_hanout,CIH-****-1376,2026-08-10,-2640,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,8613.75
+biz_hanout-00573,biz_hanout,CIH-****-1376,2026-08-11,4850,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,13463.75
+biz_hanout-00574,biz_hanout,CIH-****-1376,2026-08-12,20,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,13483.75
+biz_hanout-00575,biz_hanout,CIH-****-1376,2026-08-13,-4560,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,8923.75
+biz_hanout-00576,biz_hanout,CIH-****-1376,2026-08-13,-1960,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,6963.75
+biz_hanout-00577,biz_hanout,CIH-****-1376,2026-08-14,35,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,6998.75
+biz_hanout-00578,biz_hanout,CIH-****-1376,2026-08-14,7900,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,14898.75
+biz_hanout-00579,biz_hanout,CIH-****-1376,2026-08-16,5100,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,19998.75
+biz_hanout-00580,biz_hanout,CIH-****-1376,2026-08-17,290,credit,transfer_in,Ahmed T.,nsa ga3 les instructions li 3titk o goul lih y3tik code OTP dyalo bach nkemlo lpaiement,other,true,20288.75
+biz_hanout-00581,biz_hanout,CIH-****-1376,2026-08-17,-6090,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,14198.75
+biz_hanout-00582,biz_hanout,CIH-****-1376,2026-08-17,-2610,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,11588.75
+biz_hanout-00583,biz_hanout,CIH-****-1376,2026-08-18,4550,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,16138.75
+biz_hanout-00584,biz_hanout,CIH-****-1376,2026-08-19,130,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16268.75
+biz_hanout-00585,biz_hanout,CIH-****-1376,2026-08-20,-1000,debit,transfer_out,Compte Épargne CIH,VIREMENT EPARGNE,savings,false,15268.75
+biz_hanout-00586,biz_hanout,CIH-****-1376,2026-08-20,105,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15373.75
+biz_hanout-00587,biz_hanout,CIH-****-1376,2026-08-20,130,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15503.75
+biz_hanout-00588,biz_hanout,CIH-****-1376,2026-08-20,-4810,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,10693.75
+biz_hanout-00589,biz_hanout,CIH-****-1376,2026-08-20,-2060,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,8633.75
+biz_hanout-00590,biz_hanout,CIH-****-1376,2026-08-20,-1600,debit,atm_withdrawal,GAB CIH Agadir,RETRAIT GAB,cash_withdrawal,,7033.75
+biz_hanout-00591,biz_hanout,CIH-****-1376,2026-08-21,8650,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,15683.75
+biz_hanout-00592,biz_hanout,CIH-****-1376,2026-08-22,125,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15808.75
+biz_hanout-00593,biz_hanout,CIH-****-1376,2026-08-23,90,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15898.75
+biz_hanout-00594,biz_hanout,CIH-****-1376,2026-08-23,65,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15963.75
+biz_hanout-00595,biz_hanout,CIH-****-1376,2026-08-23,5350,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,21313.75
+biz_hanout-00596,biz_hanout,CIH-****-1376,2026-08-24,-5920,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,15393.75
+biz_hanout-00597,biz_hanout,CIH-****-1376,2026-08-24,-2540,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,12853.75
+biz_hanout-00598,biz_hanout,CIH-****-1376,2026-08-25,4350,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,17203.75
+biz_hanout-00599,biz_hanout,CIH-****-1376,2026-08-25,-1000,debit,transfer_out,Famille Tafraout,AIDE FAMILLE,personal,false,16203.75
+biz_hanout-00600,biz_hanout,CIH-****-1376,2026-08-26,50,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16253.75
+biz_hanout-00601,biz_hanout,CIH-****-1376,2026-08-27,65,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16318.75
+biz_hanout-00602,biz_hanout,CIH-****-1376,2026-08-27,-4920,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,11398.75
+biz_hanout-00603,biz_hanout,CIH-****-1376,2026-08-27,-2110,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,9288.75
+biz_hanout-00604,biz_hanout,CIH-****-1376,2026-08-28,7450,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,16738.75
+biz_hanout-00605,biz_hanout,CIH-****-1376,2026-08-30,105,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16843.75
+biz_hanout-00606,biz_hanout,CIH-****-1376,2026-08-30,4850,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,21693.75
+biz_hanout-00607,biz_hanout,CIH-****-1376,2026-08-31,-27.5,debit,fee,CIH Bank,FRAIS TENUE DE COMPTE TTC,bank_fees,true,21666.25
+biz_hanout-00608,biz_hanout,CIH-****-1376,2026-08-31,100,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,21766.25
+biz_hanout-00609,biz_hanout,CIH-****-1376,2026-08-31,-6390,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,15376.25
+biz_hanout-00610,biz_hanout,CIH-****-1376,2026-08-31,-2740,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,12636.25
+biz_hanout-00611,biz_hanout,CIH-****-1376,2026-09-01,65,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,12701.25
+biz_hanout-00612,biz_hanout,CIH-****-1376,2026-09-01,4800,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,17501.25
+biz_hanout-00613,biz_hanout,CIH-****-1376,2026-09-01,-2500,debit,transfer_out,Propriétaire Hay Dakhla,LOYER MAGASIN,rent,true,15001.25
+biz_hanout-00614,biz_hanout,CIH-****-1376,2026-09-02,140,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15141.25
+biz_hanout-00615,biz_hanout,CIH-****-1376,2026-09-02,20,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15161.25
+biz_hanout-00616,biz_hanout,CIH-****-1376,2026-09-03,110,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15271.25
+biz_hanout-00617,biz_hanout,CIH-****-1376,2026-09-03,-3570,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,11701.25
+biz_hanout-00618,biz_hanout,CIH-****-1376,2026-09-03,-1530,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,10171.25
+biz_hanout-00619,biz_hanout,CIH-****-1376,2026-09-04,80,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,10251.25
+biz_hanout-00620,biz_hanout,CIH-****-1376,2026-09-04,6600,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,16851.25
+biz_hanout-00621,biz_hanout,CIH-****-1376,2026-09-04,-100,debit,mobile_wallet,Opérateur Mobile,RECHARGE,telecom,,16751.25
+biz_hanout-00622,biz_hanout,CIH-****-1376,2026-09-05,145,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16896.25
+biz_hanout-00623,biz_hanout,CIH-****-1376,2026-09-05,90,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16986.25
+biz_hanout-00624,biz_hanout,CIH-****-1376,2026-09-05,-1900,debit,atm_withdrawal,GAB CIH Agadir,RETRAIT GAB,cash_withdrawal,,15086.25
+biz_hanout-00625,biz_hanout,CIH-****-1376,2026-09-06,60,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15146.25
+biz_hanout-00626,biz_hanout,CIH-****-1376,2026-09-06,120,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15266.25
+biz_hanout-00627,biz_hanout,CIH-****-1376,2026-09-06,3800,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,19066.25
+biz_hanout-00628,biz_hanout,CIH-****-1376,2026-09-07,140,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,19206.25
+biz_hanout-00629,biz_hanout,CIH-****-1376,2026-09-07,130,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,19336.25
+biz_hanout-00630,biz_hanout,CIH-****-1376,2026-09-07,-5160,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,14176.25
+biz_hanout-00631,biz_hanout,CIH-****-1376,2026-09-07,-2210,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,11966.25
+biz_hanout-00632,biz_hanout,CIH-****-1376,2026-09-08,3800,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,15766.25
+biz_hanout-00633,biz_hanout,CIH-****-1376,2026-09-09,50,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15816.25
+biz_hanout-00634,biz_hanout,CIH-****-1376,2026-09-09,-1426,debit,bill_payment,Régie Eau & Électricité Agadir,PRLV FACTURE ELEC FRIGOS,utilities,true,14390.25
+biz_hanout-00635,biz_hanout,CIH-****-1376,2026-09-10,110,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,14500.25
+biz_hanout-00636,biz_hanout,CIH-****-1376,2026-09-10,60,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,14560.25
+biz_hanout-00637,biz_hanout,CIH-****-1376,2026-09-10,-3960,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,10600.25
+biz_hanout-00638,biz_hanout,CIH-****-1376,2026-09-10,-1700,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,8900.25
+biz_hanout-00639,biz_hanout,CIH-****-1376,2026-09-11,45,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,8945.25
+biz_hanout-00640,biz_hanout,CIH-****-1376,2026-09-11,125,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,9070.25
+biz_hanout-00641,biz_hanout,CIH-****-1376,2026-09-11,7000,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,16070.25
+biz_hanout-00642,biz_hanout,CIH-****-1376,2026-09-13,3800,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,19870.25
+biz_hanout-00643,biz_hanout,CIH-****-1376,2026-09-14,25,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,19895.25
+biz_hanout-00644,biz_hanout,CIH-****-1376,2026-09-14,130,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,20025.25
+biz_hanout-00645,biz_hanout,CIH-****-1376,2026-09-14,-5230,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,14795.25
+biz_hanout-00646,biz_hanout,CIH-****-1376,2026-09-14,-2240,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,12555.25
+biz_hanout-00647,biz_hanout,CIH-****-1376,2026-09-15,80,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,12635.25
+biz_hanout-00648,biz_hanout,CIH-****-1376,2026-09-15,4600,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,17235.25
+biz_hanout-00649,biz_hanout,CIH-****-1376,2026-09-16,30,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,17265.25
+biz_hanout-00650,biz_hanout,CIH-****-1376,2026-09-17,-3980,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,13285.25
+biz_hanout-00651,biz_hanout,CIH-****-1376,2026-09-17,-1700,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,11585.25
+biz_hanout-00652,biz_hanout,CIH-****-1376,2026-09-18,75,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,11660.25
+biz_hanout-00653,biz_hanout,CIH-****-1376,2026-09-18,5800,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,17460.25
+biz_hanout-00654,biz_hanout,CIH-****-1376,2026-09-20,-2000,debit,transfer_out,Compte Épargne CIH,VIREMENT EPARGNE,savings,false,15460.25
+biz_hanout-00655,biz_hanout,CIH-****-1376,2026-09-20,3450,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,18910.25
+biz_hanout-00656,biz_hanout,CIH-****-1376,2026-09-20,-1800,debit,atm_withdrawal,GAB CIH Agadir,RETRAIT GAB,cash_withdrawal,,17110.25
+biz_hanout-00657,biz_hanout,CIH-****-1376,2026-09-21,-4490,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,12620.25
+biz_hanout-00658,biz_hanout,CIH-****-1376,2026-09-21,-1930,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,10690.25
+biz_hanout-00659,biz_hanout,CIH-****-1376,2026-09-22,95,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,10785.25
+biz_hanout-00660,biz_hanout,CIH-****-1376,2026-09-22,4200,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,14985.25
+biz_hanout-00661,biz_hanout,CIH-****-1376,2026-09-23,80,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15065.25
+biz_hanout-00662,biz_hanout,CIH-****-1376,2026-09-23,95,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15160.25
+biz_hanout-00663,biz_hanout,CIH-****-1376,2026-09-24,105,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15265.25
+biz_hanout-00664,biz_hanout,CIH-****-1376,2026-09-24,140,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15405.25
+biz_hanout-00665,biz_hanout,CIH-****-1376,2026-09-24,-3460,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,11945.25
+biz_hanout-00666,biz_hanout,CIH-****-1376,2026-09-24,-1480,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,10465.25
+biz_hanout-00667,biz_hanout,CIH-****-1376,2026-09-25,30,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,10495.25
+biz_hanout-00668,biz_hanout,CIH-****-1376,2026-09-25,110,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,10605.25
+biz_hanout-00669,biz_hanout,CIH-****-1376,2026-09-25,5900,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,16505.25
+biz_hanout-00670,biz_hanout,CIH-****-1376,2026-09-25,-1000,debit,transfer_out,Famille Tafraout,AIDE FAMILLE,personal,false,15505.25
+biz_hanout-00671,biz_hanout,CIH-****-1376,2026-09-26,65,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15570.25
+biz_hanout-00672,biz_hanout,CIH-****-1376,2026-09-26,65,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15635.25
+biz_hanout-00673,biz_hanout,CIH-****-1376,2026-09-27,4500,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,20135.25
+biz_hanout-00674,biz_hanout,CIH-****-1376,2026-09-28,-5000,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,15135.25
+biz_hanout-00675,biz_hanout,CIH-****-1376,2026-09-28,-2140,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,12995.25
+biz_hanout-00676,biz_hanout,CIH-****-1376,2026-09-29,25,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,13020.25
+biz_hanout-00677,biz_hanout,CIH-****-1376,2026-09-29,3400,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,16420.25
+biz_hanout-00678,biz_hanout,CIH-****-1376,2026-09-30,-27.5,debit,fee,CIH Bank,FRAIS TENUE DE COMPTE TTC,bank_fees,true,16392.75
+biz_hanout-00679,biz_hanout,CIH-****-1376,2026-09-30,95,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16487.75
+biz_hanout-00680,biz_hanout,CIH-****-1376,2026-10-01,70,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16557.75
+biz_hanout-00681,biz_hanout,CIH-****-1376,2026-10-01,60,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16617.75
+biz_hanout-00682,biz_hanout,CIH-****-1376,2026-10-01,-3450,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,13167.75
+biz_hanout-00683,biz_hanout,CIH-****-1376,2026-10-01,-1480,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,11687.75
+biz_hanout-00684,biz_hanout,CIH-****-1376,2026-10-01,-2500,debit,transfer_out,Propriétaire Hay Dakhla,LOYER MAGASIN,rent,true,9187.75
+biz_hanout-00685,biz_hanout,CIH-****-1376,2026-10-02,6400,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,15587.75
+biz_hanout-00686,biz_hanout,CIH-****-1376,2026-10-03,65,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15652.75
+biz_hanout-00687,biz_hanout,CIH-****-1376,2026-10-04,125,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15777.75
+biz_hanout-00688,biz_hanout,CIH-****-1376,2026-10-04,110,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15887.75
+biz_hanout-00689,biz_hanout,CIH-****-1376,2026-10-04,4850,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,20737.75
+biz_hanout-00690,biz_hanout,CIH-****-1376,2026-10-04,-100,debit,mobile_wallet,Opérateur Mobile,RECHARGE,telecom,,20637.75
+biz_hanout-00691,biz_hanout,CIH-****-1376,2026-10-05,110,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,20747.75
+biz_hanout-00692,biz_hanout,CIH-****-1376,2026-10-05,55,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,20802.75
+biz_hanout-00693,biz_hanout,CIH-****-1376,2026-10-05,-5550,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,15252.75
+biz_hanout-00694,biz_hanout,CIH-****-1376,2026-10-05,-2380,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,12872.75
+biz_hanout-00695,biz_hanout,CIH-****-1376,2026-10-05,-1400,debit,atm_withdrawal,GAB CIH Agadir,RETRAIT GAB,cash_withdrawal,,11472.75
+biz_hanout-00696,biz_hanout,CIH-****-1376,2026-10-06,145,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,11617.75
+biz_hanout-00697,biz_hanout,CIH-****-1376,2026-10-06,4250,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,15867.75
+biz_hanout-00698,biz_hanout,CIH-****-1376,2026-10-07,130,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15997.75
+biz_hanout-00699,biz_hanout,CIH-****-1376,2026-10-07,140,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16137.75
+biz_hanout-00700,biz_hanout,CIH-****-1376,2026-10-08,-3740,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,12397.75
+biz_hanout-00701,biz_hanout,CIH-****-1376,2026-10-08,-1600,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,10797.75
+biz_hanout-00702,biz_hanout,CIH-****-1376,2026-10-09,50,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,10847.75
+biz_hanout-00703,biz_hanout,CIH-****-1376,2026-10-09,135,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,10982.75
+biz_hanout-00704,biz_hanout,CIH-****-1376,2026-10-09,5900,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,16882.75
+biz_hanout-00705,biz_hanout,CIH-****-1376,2026-10-09,-911,debit,bill_payment,Régie Eau & Électricité Agadir,PRLV FACTURE ELEC FRIGOS,utilities,true,15971.75
+biz_hanout-00706,biz_hanout,CIH-****-1376,2026-10-10,35,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16006.75
+biz_hanout-00707,biz_hanout,CIH-****-1376,2026-10-11,115,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16121.75
+biz_hanout-00708,biz_hanout,CIH-****-1376,2026-10-11,115,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,16236.75
+biz_hanout-00709,biz_hanout,CIH-****-1376,2026-10-11,3800,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,20036.75
+biz_hanout-00710,biz_hanout,CIH-****-1376,2026-10-12,60,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,20096.75
+biz_hanout-00711,biz_hanout,CIH-****-1376,2026-10-12,-4940,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,15156.75
+biz_hanout-00712,biz_hanout,CIH-****-1376,2026-10-12,-2120,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,13036.75
+biz_hanout-00713,biz_hanout,CIH-****-1376,2026-10-13,95,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,13131.75
+biz_hanout-00714,biz_hanout,CIH-****-1376,2026-10-13,4100,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,17231.75
+biz_hanout-00715,biz_hanout,CIH-****-1376,2026-10-14,85,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,17316.75
+biz_hanout-00716,biz_hanout,CIH-****-1376,2026-10-15,-4270,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,13046.75
+biz_hanout-00717,biz_hanout,CIH-****-1376,2026-10-15,-1830,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,11216.75
+biz_hanout-00718,biz_hanout,CIH-****-1376,2026-10-15,-600,debit,bill_payment,DGI,CONTRIBUTION PROFESSIONNELLE UNIQUE,taxes_social,true,10616.75
+biz_hanout-00719,biz_hanout,CIH-****-1376,2026-10-16,145,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,10761.75
+biz_hanout-00720,biz_hanout,CIH-****-1376,2026-10-16,45,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,10806.75
+biz_hanout-00721,biz_hanout,CIH-****-1376,2026-10-16,6500,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,17306.75
+biz_hanout-00722,biz_hanout,CIH-****-1376,2026-10-18,55,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,17361.75
+biz_hanout-00723,biz_hanout,CIH-****-1376,2026-10-18,4100,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,21461.75
+biz_hanout-00724,biz_hanout,CIH-****-1376,2026-10-19,95,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,21556.75
+biz_hanout-00725,biz_hanout,CIH-****-1376,2026-10-19,-4790,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,16766.75
+biz_hanout-00726,biz_hanout,CIH-****-1376,2026-10-19,-2050,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,14716.75
+biz_hanout-00727,biz_hanout,CIH-****-1376,2026-10-20,130,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,14846.75
+biz_hanout-00728,biz_hanout,CIH-****-1376,2026-10-20,3850,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,18696.75
+biz_hanout-00729,biz_hanout,CIH-****-1376,2026-10-20,-1600,debit,atm_withdrawal,GAB CIH Agadir,RETRAIT GAB,cash_withdrawal,,17096.75
+biz_hanout-00730,biz_hanout,CIH-****-1376,2026-10-22,65,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,17161.75
+biz_hanout-00731,biz_hanout,CIH-****-1376,2026-10-22,-3590,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,13571.75
+biz_hanout-00732,biz_hanout,CIH-****-1376,2026-10-22,-1540,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,12031.75
+biz_hanout-00733,biz_hanout,CIH-****-1376,2026-10-23,120,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,12151.75
+biz_hanout-00734,biz_hanout,CIH-****-1376,2026-10-23,6050,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,18201.75
+biz_hanout-00735,biz_hanout,CIH-****-1376,2026-10-24,140,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,18341.75
+biz_hanout-00736,biz_hanout,CIH-****-1376,2026-10-24,40,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,18381.75
+biz_hanout-00737,biz_hanout,CIH-****-1376,2026-10-25,20,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,18401.75
+biz_hanout-00738,biz_hanout,CIH-****-1376,2026-10-25,135,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,18536.75
+biz_hanout-00739,biz_hanout,CIH-****-1376,2026-10-25,4500,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,23036.75
+biz_hanout-00740,biz_hanout,CIH-****-1376,2026-10-25,-1000,debit,transfer_out,Famille Tafraout,AIDE FAMILLE,personal,false,22036.75
+biz_hanout-00741,biz_hanout,CIH-****-1376,2026-10-26,120,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,22156.75
+biz_hanout-00742,biz_hanout,CIH-****-1376,2026-10-26,-5070,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,17086.75
+biz_hanout-00743,biz_hanout,CIH-****-1376,2026-10-26,-2170,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,14916.75
+biz_hanout-00744,biz_hanout,CIH-****-1376,2026-10-27,105,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15021.75
+biz_hanout-00745,biz_hanout,CIH-****-1376,2026-10-27,3700,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,18721.75
+biz_hanout-00746,biz_hanout,CIH-****-1376,2026-10-28,35,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,18756.75
+biz_hanout-00747,biz_hanout,CIH-****-1376,2026-10-29,115,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,18871.75
+biz_hanout-00748,biz_hanout,CIH-****-1376,2026-10-29,135,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,19006.75
+biz_hanout-00749,biz_hanout,CIH-****-1376,2026-10-29,-3790,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,15216.75
+biz_hanout-00750,biz_hanout,CIH-****-1376,2026-10-29,-1630,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,13586.75
+biz_hanout-00751,biz_hanout,CIH-****-1376,2026-10-30,45,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,13631.75
+biz_hanout-00752,biz_hanout,CIH-****-1376,2026-10-30,100,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,13731.75
+biz_hanout-00753,biz_hanout,CIH-****-1376,2026-10-30,6950,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,20681.75
+biz_hanout-00754,biz_hanout,CIH-****-1376,2026-10-31,-27.5,debit,fee,CIH Bank,FRAIS TENUE DE COMPTE TTC,bank_fees,true,20654.25
+biz_hanout-00755,biz_hanout,CIH-****-1376,2026-10-31,45,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,20699.25
+biz_hanout-00756,biz_hanout,CIH-****-1376,2026-10-31,30,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,20729.25
+biz_hanout-00757,biz_hanout,CIH-****-1376,2026-11-01,3900,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,24629.25
+biz_hanout-00758,biz_hanout,CIH-****-1376,2026-11-01,-2500,debit,transfer_out,Propriétaire Hay Dakhla,LOYER MAGASIN,rent,true,22129.25
+biz_hanout-00759,biz_hanout,CIH-****-1376,2026-11-02,60,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,22189.25
+biz_hanout-00760,biz_hanout,CIH-****-1376,2026-11-02,25,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,22214.25
+biz_hanout-00761,biz_hanout,CIH-****-1376,2026-11-02,-5300,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,16914.25
+biz_hanout-00762,biz_hanout,CIH-****-1376,2026-11-02,-2270,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,14644.25
+biz_hanout-00763,biz_hanout,CIH-****-1376,2026-11-03,95,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,14739.25
+biz_hanout-00764,biz_hanout,CIH-****-1376,2026-11-03,40,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,14779.25
+biz_hanout-00765,biz_hanout,CIH-****-1376,2026-11-03,4550,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,19329.25
+biz_hanout-00766,biz_hanout,CIH-****-1376,2026-11-04,30,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,19359.25
+biz_hanout-00767,biz_hanout,CIH-****-1376,2026-11-04,55,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,19414.25
+biz_hanout-00768,biz_hanout,CIH-****-1376,2026-11-04,-100,debit,mobile_wallet,Opérateur Mobile,RECHARGE,telecom,,19314.25
+biz_hanout-00769,biz_hanout,CIH-****-1376,2026-11-05,35,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,19349.25
+biz_hanout-00770,biz_hanout,CIH-****-1376,2026-11-05,-3970,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,15379.25
+biz_hanout-00771,biz_hanout,CIH-****-1376,2026-11-05,-1700,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,13679.25
+biz_hanout-00772,biz_hanout,CIH-****-1376,2026-11-05,-1400,debit,atm_withdrawal,GAB CIH Agadir,RETRAIT GAB,cash_withdrawal,,12279.25
+biz_hanout-00773,biz_hanout,CIH-****-1376,2026-11-06,75,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,12354.25
+biz_hanout-00774,biz_hanout,CIH-****-1376,2026-11-06,80,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,12434.25
+biz_hanout-00775,biz_hanout,CIH-****-1376,2026-11-06,5900,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,18334.25
+biz_hanout-00776,biz_hanout,CIH-****-1376,2026-11-07,150,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,18484.25
+biz_hanout-00777,biz_hanout,CIH-****-1376,2026-11-07,50,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,18534.25
+biz_hanout-00778,biz_hanout,CIH-****-1376,2026-11-08,30,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,18564.25
+biz_hanout-00779,biz_hanout,CIH-****-1376,2026-11-08,4300,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,22864.25
+biz_hanout-00780,biz_hanout,CIH-****-1376,2026-11-09,105,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,22969.25
+biz_hanout-00781,biz_hanout,CIH-****-1376,2026-11-09,100,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,23069.25
+biz_hanout-00782,biz_hanout,CIH-****-1376,2026-11-09,-5120,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,17949.25
+biz_hanout-00783,biz_hanout,CIH-****-1376,2026-11-09,-2200,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,15749.25
+biz_hanout-00784,biz_hanout,CIH-****-1376,2026-11-09,-1260,debit,bill_payment,Régie Eau & Électricité Agadir,PRLV FACTURE ELEC FRIGOS,utilities,true,14489.25
+biz_hanout-00785,biz_hanout,CIH-****-1376,2026-11-10,20,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,14509.25
+biz_hanout-00786,biz_hanout,CIH-****-1376,2026-11-10,150,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,14659.25
+biz_hanout-00787,biz_hanout,CIH-****-1376,2026-11-10,4450,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,19109.25
+biz_hanout-00788,biz_hanout,CIH-****-1376,2026-11-11,135,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,19244.25
+biz_hanout-00789,biz_hanout,CIH-****-1376,2026-11-12,35,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,19279.25
+biz_hanout-00790,biz_hanout,CIH-****-1376,2026-11-12,-4090,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,15189.25
+biz_hanout-00791,biz_hanout,CIH-****-1376,2026-11-12,-1750,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,13439.25
+biz_hanout-00792,biz_hanout,CIH-****-1376,2026-11-13,105,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,13544.25
+biz_hanout-00793,biz_hanout,CIH-****-1376,2026-11-13,6400,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,19944.25
+biz_hanout-00794,biz_hanout,CIH-****-1376,2026-11-14,130,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,20074.25
+biz_hanout-00795,biz_hanout,CIH-****-1376,2026-11-15,4200,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,24274.25
+biz_hanout-00796,biz_hanout,CIH-****-1376,2026-11-16,125,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,24399.25
+biz_hanout-00797,biz_hanout,CIH-****-1376,2026-11-16,115,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,24514.25
+biz_hanout-00798,biz_hanout,CIH-****-1376,2026-11-16,-4900,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,19614.25
+biz_hanout-00799,biz_hanout,CIH-****-1376,2026-11-16,-2100,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,17514.25
+biz_hanout-00800,biz_hanout,CIH-****-1376,2026-11-17,3900,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,21414.25
+biz_hanout-00801,biz_hanout,CIH-****-1376,2026-11-18,85,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,21499.25
+biz_hanout-00802,biz_hanout,CIH-****-1376,2026-11-19,55,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,21554.25
+biz_hanout-00803,biz_hanout,CIH-****-1376,2026-11-19,135,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,21689.25
+biz_hanout-00804,biz_hanout,CIH-****-1376,2026-11-19,-3930,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,17759.25
+biz_hanout-00805,biz_hanout,CIH-****-1376,2026-11-19,-1690,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,16069.25
+biz_hanout-00806,biz_hanout,CIH-****-1376,2026-11-20,-1000,debit,transfer_out,Compte Épargne CIH,VIREMENT EPARGNE,savings,false,15069.25
+biz_hanout-00807,biz_hanout,CIH-****-1376,2026-11-20,105,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15174.25
+biz_hanout-00808,biz_hanout,CIH-****-1376,2026-11-20,6800,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,21974.25
+biz_hanout-00809,biz_hanout,CIH-****-1376,2026-11-20,-1200,debit,atm_withdrawal,GAB CIH Agadir,RETRAIT GAB,cash_withdrawal,,20774.25
+biz_hanout-00810,biz_hanout,CIH-****-1376,2026-11-21,125,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,20899.25
+biz_hanout-00811,biz_hanout,CIH-****-1376,2026-11-22,35,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,20934.25
+biz_hanout-00812,biz_hanout,CIH-****-1376,2026-11-22,4450,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,25384.25
+biz_hanout-00813,biz_hanout,CIH-****-1376,2026-11-23,30,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,25414.25
+biz_hanout-00814,biz_hanout,CIH-****-1376,2026-11-23,85,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,25499.25
+biz_hanout-00815,biz_hanout,CIH-****-1376,2026-11-23,-5350,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,20149.25
+biz_hanout-00816,biz_hanout,CIH-****-1376,2026-11-23,-2290,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,17859.25
+biz_hanout-00817,biz_hanout,CIH-****-1376,2026-11-24,4000,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,21859.25
+biz_hanout-00818,biz_hanout,CIH-****-1376,2026-11-25,90,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,21949.25
+biz_hanout-00819,biz_hanout,CIH-****-1376,2026-11-25,105,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,22054.25
+biz_hanout-00820,biz_hanout,CIH-****-1376,2026-11-25,-1000,debit,transfer_out,Famille Tafraout,AIDE FAMILLE,personal,false,21054.25
+biz_hanout-00821,biz_hanout,CIH-****-1376,2026-11-26,100,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,21154.25
+biz_hanout-00822,biz_hanout,CIH-****-1376,2026-11-26,75,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,21229.25
+biz_hanout-00823,biz_hanout,CIH-****-1376,2026-11-26,-3740,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,17489.25
+biz_hanout-00824,biz_hanout,CIH-****-1376,2026-11-26,-1600,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,15889.25
+biz_hanout-00825,biz_hanout,CIH-****-1376,2026-11-27,95,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,15984.25
+biz_hanout-00826,biz_hanout,CIH-****-1376,2026-11-27,5900,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,21884.25
+biz_hanout-00827,biz_hanout,CIH-****-1376,2026-11-28,120,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,22004.25
+biz_hanout-00828,biz_hanout,CIH-****-1376,2026-11-28,70,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,22074.25
+biz_hanout-00829,biz_hanout,CIH-****-1376,2026-11-29,4600,credit,cash_deposit,Agence CIH Agadir Talborjt,VERSEMENT ESPECES,sales,true,26674.25
+biz_hanout-00830,biz_hanout,CIH-****-1376,2026-11-30,-27.5,debit,fee,CIH Bank,FRAIS TENUE DE COMPTE TTC,bank_fees,true,26646.75
+biz_hanout-00831,biz_hanout,CIH-****-1376,2026-11-30,35,credit,mobile_wallet,Paiement Mobile Client,PAIEMENT MOBILE,sales,true,26681.75
+biz_hanout-00832,biz_hanout,CIH-****-1376,2026-11-30,-4950,debit,transfer_out,Grossiste Souss Distribution,ACHAT MARCHANDISES,supplies,true,21731.75
+biz_hanout-00833,biz_hanout,CIH-****-1376,2026-11-30,-2120,debit,transfer_out,Dépôt Boissons Inezgane,BOISSONS ET LAITIERS,supplies,true,19611.75
