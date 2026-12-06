@@ -8,7 +8,9 @@ const el = (tag, attrs = {}, text) => {
 };
 
 function svgBox(w, h, label) {
-  const s = el('svg', { viewBox: `0 0 ${w} ${h}`, role: 'img', 'aria-label': label, class: 'chart' });
+  // Fixed LTR geometry: in an RTL page, SVG text inherits direction:rtl, which flips every
+  // text-anchor and pushed labels off the left edge. Arabic words still render correctly.
+  const s = el('svg', { viewBox: `0 0 ${w} ${h}`, role: 'img', 'aria-label': label, class: 'chart', direction: 'ltr' });
   return s;
 }
 
@@ -44,12 +46,24 @@ export function hbarChart({ labels, values, label, fmt }) {
   const rowH = 30, w = 340, h = labels.length * rowH + 6;
   const s = svgBox(w, h, label);
   const max = Math.max(...values, 1);
+  const rtl = (document.documentElement.getAttribute('dir') || '').toLowerCase() === 'rtl';
+  const labelW = w * 0.36, gap = 8, valueW = 46;
+  const barMax = w - labelW - gap - valueW;
   labels.forEach((lab, i) => {
     const y = i * rowH + 4;
-    const bw = (values[i] / max) * (w * 0.5);
-    s.appendChild(el('text', { x: 0, y: y + 17, class: 'axis-strong' }, lab));
-    s.appendChild(el('rect', { x: w * 0.42, y: y + 5, width: Math.max(bw, 2), height: 16, rx: 3, class: i === 0 ? 'bar bar-last' : 'bar' }));
-    s.appendChild(el('text', { x: w * 0.42 + bw + 6, y: y + 17, class: 'axis' }, fmt(values[i])));
+    const bw = Math.max((values[i] / max) * barMax, 2);
+    const cls = i === 0 ? 'bar bar-last' : 'bar';
+    if (rtl) { // label on the right, bar grows to the left, value after the bar
+      const x0 = w - labelW - gap;
+      s.appendChild(el('text', { x: w, y: y + 17, class: 'axis-strong', 'text-anchor': 'end' }, lab));
+      s.appendChild(el('rect', { x: x0 - bw, y: y + 5, width: bw, height: 16, rx: 3, class: cls }));
+      s.appendChild(el('text', { x: x0 - bw - 6, y: y + 17, class: 'axis', 'text-anchor': 'end' }, fmt(values[i])));
+    } else {
+      const x0 = labelW + gap;
+      s.appendChild(el('text', { x: 0, y: y + 17, class: 'axis-strong', 'text-anchor': 'start' }, lab));
+      s.appendChild(el('rect', { x: x0, y: y + 5, width: bw, height: 16, rx: 3, class: cls }));
+      s.appendChild(el('text', { x: x0 + bw + 6, y: y + 17, class: 'axis', 'text-anchor': 'start' }, fmt(values[i])));
+    }
   });
   return s;
 }
