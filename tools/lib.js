@@ -90,12 +90,24 @@ export function setCashEntries(businessId, entries) {
   cashBooks.set(businessId, Array.isArray(entries) ? entries : []);
 }
 
+// ---------- carnet (money customers owe the shop, from the paper notebook; outside the bank account) ----------
+const carnets = new Map();
+export function setCarnet(businessId, debts) {
+  carnets.set(businessId, Array.isArray(debts) ? debts : []);
+}
+
+// ---------- what the shop owes: supplier debts and declared loans (outflows: they feed the forecast) ----------
+const payablesStore = new Map();
+export function setPayables(businessId, p) {
+  payablesStore.set(businessId, { suppliers: Array.isArray(p?.suppliers) ? p.suppliers : [], loans: Array.isArray(p?.loans) ? p.loans : [] });
+}
+
 // The ONLY way tools reach data: by the business id of the authenticated session.
 export function getAccount(businessId) {
   if (!store) loadData();
   const profile = store.businesses.find((b) => b.business_id === businessId);
   if (!profile) throw new ToolError('unknown_business', 'No account for this session.');
-  return { profile, txs: store.byBiz.get(businessId), cash: cashBooks.get(businessId) || [] };
+  return { profile, txs: store.byBiz.get(businessId), cash: cashBooks.get(businessId) || [], carnet: carnets.get(businessId) || [], payables: payablesStore.get(businessId) || { suppliers: [], loans: [] } };
 }
 
 export const defaultAsOf = (acct) => addDays(acct.profile.data_end, 1);

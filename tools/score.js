@@ -2,8 +2,10 @@
 // Advisory only. Every point comes from a named factor the owner can act on.
 import { r2, clamp, addDays, mean, std, ym, addMonths } from './lib.js';
 import { inRange, dailyBalances } from './kpi.js';
+import { detectBankLoans, supplierDiscipline, payableSchedule } from './payables.js';
 
-const OBLIGATIONS = new Set(['rent', 'salaries', 'taxes_social', 'loan_repayment', 'insurance']);
+// Loans are scored on their own (factor 7), so they are not counted twice here.
+const OBLIGATIONS = new Set(['rent', 'salaries', 'taxes_social', 'insurance']);
 
 export const BANDS = [
   { min: 80, key: 'strong' },
@@ -26,11 +28,11 @@ export function computeScore(acct, asOf) {
   const bizOut = -win90.filter((t) => t.amount < 0 && t.is_business === true).reduce((a, t) => a + t.amount, 0);
   const dailyBizOut = bizOut / days90;
   const coverDays = dailyBizOut ? mean(bals30.map((b) => b.balance)) / dailyBizOut : 0;
-  const f1 = clamp(coverDays / 30, 0, 1) * 20;
+  const f1 = clamp(coverDays / 30, 0, 1) * 15;
 
   // 2. Overdraft days in the last 90 days
   const od = bals90.filter((b) => b.balance < 0).length;
-  const f2 = 20 * Math.max(0, 1 - od / 30);
+  const f2 = 15 * Math.max(0, 1 - od / 30);
 
   // 3. Deposit regularity: weeks with sales income, and stability of weekly income
   const weekly = [];
@@ -48,7 +50,7 @@ export function computeScore(acct, asOf) {
   const allOut = -win90.filter((t) => t.amount < 0 && t.category !== 'savings').reduce((a, t) => a + t.amount, 0);
   const mixedOut = -win90.filter((t) => t.amount < 0 && t.category !== 'savings' && t.is_business !== true).reduce((a, t) => a + t.amount, 0);
   const mixedShare = allOut ? mixedOut / allOut : 0;
-  const f4 = 15 * (1 - clamp(mixedShare / 0.3, 0, 1));
+  const f4 = 10 * (1 - clamp(mixedShare / 0.3, 0, 1));
 
   // 5. Revenue trend: last 90 days vs the 90 before (per-day averages)
   const prevFrom = addDays(asOf, -180);
@@ -77,13 +79,34 @@ export function computeScore(acct, asOf) {
   }
   const f6 = expected ? (met / expected) * 15 : 7.5;
 
+  // 7. Loans and credit: are debts repaid on time, and is the debt load affordable?
+  //    Repayment record (8 pts): CIH loan instalments paid on schedule + supplier debts paid by their due date;
+  //    every supplier debt left overdue counts against. No credit history yet: neutral 4 pts.
+  //    Debt load (7 pts): monthly loan instalments + supplier dues of the next 30 days vs monthly sales.
+  const loans = detectBankLoans(acct, asOf).filter((l) => l.active || l.months_paid > 0);
+  const sup = supplierDiscipline(acct, asOf);
+  const loanEvents = loans.reduce((a, l) => a + l.months_checked, 0);
+  const loanGood = loans.reduce((a, l) => a + l.months_on_time, 0);
+  const events = loanEvents + sup.paid + sup.overdue_count;
+  const good = loanGood + sup.paid_on_time;
+  const record = events ? (good / events) * 8 : 4;
+  const monthlySales = win90.filter((t) => t.category === 'sales').reduce((a, t) => a + t.amount, 0) / Math.max(1, days90 / 30);
+  const declared = acct.payables?.loans || [];
+  const loanService = loans.filter((l) => l.active).reduce((a, l) => a + l.monthly_payment, 0) + declared.reduce((a, l) => a + l.monthly_payment, 0);
+  const supplierDue = -payableSchedule({ ...acct, payables: { suppliers: acct.payables?.suppliers || [], loans: [] } }, asOf, 30).reduce((a, s) => a + s.amount, 0);
+  const service = loanService + supplierDue;
+  const debtRatio = monthlySales ? service / monthlySales : service ? 1 : 0;
+  const load = 7 * (1 - clamp((debtRatio - 0.15) / 0.35, 0, 1));
+  const f7 = record + load;
+
   const factors = [
-    { key: 'cash_buffer', points: r2(f1), max: 20, value: { days_of_cover: r2(coverDays) } },
-    { key: 'overdraft', points: r2(f2), max: 20, value: { overdraft_days_90d: od } },
+    { key: 'cash_buffer', points: r2(f1), max: 15, value: { days_of_cover: r2(coverDays) } },
+    { key: 'overdraft', points: r2(f2), max: 15, value: { overdraft_days_90d: od } },
     { key: 'deposit_regularity', points: r2(f3), max: 15, value: { active_weeks_share: r2(activeShare), weekly_income_cv: r2(cv) } },
-    { key: 'separation', points: r2(f4), max: 15, value: { personal_or_unclassified_share: r2(mixedShare) } },
+    { key: 'separation', points: r2(f4), max: 10, value: { personal_or_unclassified_share: r2(mixedShare) } },
     { key: 'revenue_trend', points: r2(f5), max: 15, value: { ratio_vs_previous_90d: revPrev ? r2(ratio) : null } },
     { key: 'obligations', points: r2(f6), max: 15, value: { months_checked: months.length, met, expected } },
+    { key: 'credit', points: r2(f7), max: 15, value: { loan_instalments_checked: loanEvents, loan_instalments_on_time: loanGood, supplier_debts_paid: sup.paid, supplier_debts_paid_on_time: sup.paid_on_time, supplier_debts_overdue: sup.overdue_count, monthly_debt_service: r2(service), debt_to_sales: r2(debtRatio), no_credit_history: events === 0 } },
   ];
   const score = Math.round(factors.reduce((a, f) => a + f.points, 0));
   const band = BANDS.find((b) => score >= b.min).key;

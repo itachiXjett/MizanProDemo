@@ -11,6 +11,8 @@ import { buildChartSpec, METRICS } from './charts.js';
 import { checkPurchase, PURPOSES } from './purchase.js';
 import { getCreditOptions } from './credit.js';
 import { getCashBook } from './cashbook.js';
+import { getReceivables } from './carnet.js';
+import { getPayables } from './payables.js';
 
 const CATEGORIES = ['sales', 'supplies', 'rent', 'salaries', 'utilities', 'telecom', 'taxes_social', 'fuel', 'insurance', 'maintenance', 'loan_repayment', 'bank_fees', 'personal', 'owner_draw', 'savings', 'cash_withdrawal', 'other'];
 const date = { type: 'string', format: 'date', description: 'YYYY-MM-DD' };
@@ -82,6 +84,16 @@ export const TOOL_DEFINITIONS = [
     description: 'Cash the owner declared (cash sales and cash expenses by category), outside the bank account. Defaults to the last 30 days.',
     input_schema: { type: 'object', properties: { from: date, to: date }, additionalProperties: false },
   },
+  {
+    name: 'get_receivables',
+    description: 'Money customers owe the shop (the owner’s carnet / l-kridi notebook), outside the bank account: total open, oldest debts with their debt_id, amounts by age, paid in the last 30 days, and whether collecting it would cover a forecast shortfall. To ask a customer to pay, propose SEND_PAYMENT_LINK with the debt_id; the owner approves.',
+    input_schema: { type: 'object', properties: {}, additionalProperties: false },
+  },
+  {
+    name: 'get_my_debts',
+    description: 'What the shop OWES: supplier purchases on credit (total, overdue, due in 7 and 30 days, next due with its debt_id, by supplier, on-time record) and loans (CIH loans detected in the account + loans the owner declared, monthly payments). Supplier dues and declared loan instalments are already in forecast_cash. Paying on time raises the Mizan Score (factor credit).',
+    input_schema: { type: 'object', properties: {}, additionalProperties: false },
+  },
 ];
 
 const BY_NAME = new Map(TOOL_DEFINITIONS.map((t) => [t.name, t]));
@@ -149,6 +161,8 @@ const IMPL = {
   detect_alerts: (acct, a, asOf) => detectAlerts(acct, { as_of: asOf }),
   check_purchase: (acct, a, asOf) => checkPurchase(acct, { as_of: asOf, amount: a.amount, purpose: a.purpose || 'other' }),
   get_credit_options: (acct, a, asOf) => getCreditOptions(acct, { as_of: asOf, amount: a.amount, purpose: a.purpose || 'other' }),
+  get_receivables: (acct, a, asOf) => getReceivables(acct, { as_of: asOf }),
+  get_my_debts: (acct, a, asOf) => getPayables(acct, { as_of: asOf }),
   get_cash_book: (acct, a, asOf) => getCashBook(acct, { from: a.from || addDays(asOf, -30), to: a.to || asOf }),
   build_chart_spec: (acct, a, asOf) => {
     const d = ['cash_forecast', 'score_history'].includes(a.metric) ? {} : dates(acct, a, asOf, a.metric === 'expenses_by_category' ? 30 : 365);

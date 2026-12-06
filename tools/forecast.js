@@ -1,6 +1,7 @@
 // Cash forecast: known recurring payments + weekday-based baseline for variable flows.
 // Simple, explainable, and honest about uncertainty.
 import { r2, addDays, ym, addMonths, dayOfMonth, weekday, median, mean, std, eachDay, EVENTS, monthEnd } from './lib.js';
+import { payableSchedule } from './payables.js';
 import { inRange, balanceAt } from './kpi.js';
 
 const RECURRING_CATEGORIES = new Set(['rent', 'salaries', 'supplies', 'utilities', 'telecom', 'taxes_social', 'loan_repayment', 'insurance', 'personal', 'bank_fees', 'cash_withdrawal']);
@@ -78,6 +79,8 @@ export function forecastCash(acct, { as_of, days = 30 }) {
   let bal = start;
   const path = [];
   const scheduled = [];
+  // What the owner told us she owes: supplier dues and declared loans (CIH loans are already recurring streams)
+  const owed = payableSchedule(acct, as_of, days);
   for (let i = 0; i < days; i++) {
     const d = addDays(as_of, i);
     let dayNet = wdMean[weekday(d)];
@@ -90,6 +93,11 @@ export function forecastCash(acct, { as_of, days = 30 }) {
           scheduled.push({ date: d, counterparty: r.counterparty, category: r.category, amount: -r.typical_amount });
         }
       }
+    }
+    for (const o of owed) {
+      if (o.date !== d) continue;
+      dayNet += o.amount;
+      scheduled.push(o);
     }
     bal += dayNet;
     const band = weeklyStd * Math.sqrt((i + 1) / 7);
@@ -112,7 +120,7 @@ export function forecastCash(acct, { as_of, days = 30 }) {
     scheduled_payments: scheduled,
     upcoming_events,
     path,
-    method: 'Recurring payments detected over the last 4 months + average variable cash flow per weekday over the last 8 weeks. Band = ±1 weekly standard deviation.',
+    method: 'Recurring payments detected over the last 4 months + supplier dues and declared loan instalments + average variable cash flow per weekday over the last 8 weeks. Band = ±1 weekly standard deviation.',
     caveats: ['Does not model seasonal peaks automatically; see upcoming_events.', `Horizon ends ${horizonEnd}.`],
   };
 }

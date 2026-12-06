@@ -10,6 +10,11 @@ const S = {
   chats: {}, // biz -> [{role, content, charts, proposals}]
   lastRun: null,
   pendingDecision: null,
+  carnet: null, // { carnet: [...debts], receivables }
+  debts: null, // { suppliers, loans, summary, credit_factor } — what the shop owes
+  payPart: null, // id of the supplier debt whose partial-payment box is open
+  scan: null, // { rows, source, dropped, photo } while the owner checks a scanned page
+  toast: null,
   autoRead: localStorage.getItem('mz_autoread') !== '0', // on by default: owners may not read well
 };
 const $ = (id) => document.getElementById(id);
@@ -24,7 +29,7 @@ const h = (tag, attrs = {}, ...kids) => {
   for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== false) e.append(kid instanceof Node ? kid : String(kid));
   return e;
 };
-const fill = (node, ...kids) => node.replaceChildren(...kids.flat().filter((k) => k !== null && k !== undefined && k !== false));
+const fill = (node, ...kids) => { if (!node) return; node.replaceChildren(...kids.flat().filter((k) => k !== null && k !== undefined && k !== false)); };
 const L = () => S.lang;
 const tr = (key, vars) => t(L(), key, vars);
 
@@ -43,7 +48,11 @@ async function api(path, body) {
   return j;
 }
 const loadState = async () => {
-  S.data = await api(`/api/state?business_id=${encodeURIComponent(S.biz)}`);
+  const q = `business_id=${encodeURIComponent(S.biz)}`;
+  const [data, carnet, debts] = await Promise.all([api(`/api/state?${q}`), api(`/api/carnet?${q}`).catch(() => null), api(`/api/payables?${q}`).catch(() => null)]);
+  S.data = data;
+  S.carnet = carnet && !carnet.error ? carnet : null;
+  S.debts = debts && !debts.error ? debts : null;
   return S.data;
 };
 
@@ -74,7 +83,7 @@ function setTab(tab) {
     if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
   }
-  for (const v of ['home', 'agent', 'actions', 'insights']) $(`view-${v}`).hidden = v !== tab;
+  for (const v of ['home', 'agent', 'actions', 'insights', 'carnet', 'debts']) $(`view-${v}`).hidden = v !== tab;
   if (tab === 'agent') setTimeout(() => $('ask').focus(), 50);
 }
 
@@ -100,6 +109,9 @@ function alertSentence(a) {
     case 'no_recent_deposit': return tr('alerts.no_recent_deposit', { days: d.days_since });
     case 'declare_cash_reminder': return tr('alerts.declare_cash_reminder', { days: d.days_since });
     case 'best_month': return tr('alerts.best_month', { month: monthShort(d.month) });
+    case 'supplier_overdue': return tr('alerts.supplier_overdue', { count: d.count, amount: money(d.amount), name: d.oldest?.supplier_name || '' });
+    case 'supplier_due_soon': return tr('alerts.supplier_due_soon', { when: d.days <= 0 ? tr('debts.due_today') : tr('debts.due_in', { n: d.days }), name: d.supplier_name, amount: money(d.amount), ok: d.enough_money === false ? tr('alerts.supplier_short') : d.enough_money ? tr('alerts.supplier_ok') : '' });
+    case 'money_owed': return tr('alerts.money_owed', { amount: money(d.total_open), name: d.oldest.customer_name, days: d.oldest.age_days, cover: d.covers_shortfall ? tr('alerts.money_owed_cover') : '' });
     default: return a.type;
   }
 }
@@ -168,6 +180,12 @@ function renderHome() {
     voice,
     h('div', { class: 'balance' }, h('p', { class: 'balance-label' }, tr('balance_today')), h('p', { class: `balance-value ${bal < 0 ? 'neg' : ''}` }, money(bal), h('small', {}, 'MAD')), updatedLine(d.kpis.balance?.updated_at, d.freshness?.bank_data_until), speakBtn(`${tr('balance_today')} : ${money(bal)} DH`)),
     h('button', { type: 'button', class: 'btn btn-cash', on: { click: () => openCash() } }, tr('cash.open')),
+    S.carnet?.receivables?.total_open
+      ? h('button', { type: 'button', class: 'home-carnet', on: { click: () => setTab('carnet') } }, h('strong', {}, tr('carnet.home_line', { amount: money(S.carnet.receivables.total_open) })), h('span', {}, `${tr('carnet.customers', { n: S.carnet.receivables.customers_open })} · ${tr('carnet.open_carnet')} →`))
+      : null,
+    S.debts?.summary?.suppliers?.total_owed
+      ? h('button', { type: 'button', class: `home-carnet home-debts ${S.debts.summary.suppliers.overdue.length ? 'late' : ''}`, on: { click: () => setTab('debts') } }, h('strong', {}, tr('debts.home_line', { amount: money(S.debts.summary.suppliers.total_owed) })), h('span', {}, `${S.debts.summary.suppliers.overdue.length ? tr('debts.overdue_n', { n: S.debts.summary.suppliers.overdue.length }) : S.debts.summary.suppliers.next_due ? tr('debts.next', { name: S.debts.summary.suppliers.next_due.supplier_name, amount: money(S.debts.summary.suppliers.next_due.left), date: dm(S.debts.summary.suppliers.next_due.due_date) }) : ''} →`))
+      : null,
     h('section', { class: 'month' },
       h('h3', {}, `${tr('last_month')} · ${monthShort(lm.month)}`),
       h('div', { class: 'month-grid' },
@@ -395,6 +413,7 @@ function paramsLine(a) {
     case 'REQUEST_OVERDRAFT': return `${money(p.amount)} MAD · ${p.duration_months} ${L() === 'ar' ? 'شهور' : L() === 'en' ? 'months' : 'mois'}`;
     case 'CONTACT_SUPPLIER_ABOUT_DUPLICATE': return `${money(p.amount)} MAD · ${p.counterparty}`;
     case 'SET_CASH_RESERVE_GOAL': return `${money(p.weekly_amount)} MAD / ${L() === 'ar' ? 'سيمانة' : L() === 'en' ? 'week' : 'semaine'} → ${money(p.target_amount)} MAD`;
+    case 'DECLARE_SUPPLIER_DEBT': return `${p.supplier_name} · ${money(p.amount)} MAD${p.due_date ? ` · ${dm(p.due_date)}` : ''}`;
     case 'DECLARE_CASH_ENTRY': return `${p.direction === 'in' ? '+' : '−'}${money(p.amount)} MAD · ${tr(`cash_categories.${p.category}`)}`;
     case 'REQUEST_CREDIT_CALLBACK': return `${money(p.amount)} MAD${p.months ? ` · ${p.months} ${L() === 'ar' ? 'شهر' : L() === 'en' ? 'months' : 'mois'}` : ''}`;
     default: return '';
@@ -406,7 +425,8 @@ function resultBlock(a) {
   if (!r) return a.error ? h('p', { class: 'result' }, a.error.message) : null;
   switch (a.type) {
     case 'SEND_PAYMENT_LINK':
-      return h('div', { class: 'result' }, `${tr('result_link')} : `, h('a', { href: r.url, target: '_blank', rel: 'noopener' }, r.url), ' ', h('a', { href: r.share_url, target: '_blank', rel: 'noopener' }, tr('share_whatsapp')));
+      return h('div', { class: 'result' }, `${tr('result_link')} : `, h('a', { href: r.url, target: '_blank', rel: 'noopener' }, r.url), ' ', h('a', { href: r.share_url, target: '_blank', rel: 'noopener' }, tr('share_whatsapp')),
+        r.debt_id && r.message ? h('div', {}, h('p', { class: 'hint' }, `${tr('result_reminder')} :`), h('p', { class: 'draft', dir: 'auto' }, r.message), speakBtn(r.message)) : null);
     case 'CONTACT_SUPPLIER_ABOUT_DUPLICATE': {
       const btn = h('button', { type: 'button', class: 'link-btn' }, tr('copy'));
       btn.addEventListener('click', async () => {
@@ -420,6 +440,7 @@ function resultBlock(a) {
     case 'SET_CASH_RESERVE_GOAL': return h('p', { class: 'result' }, tr('result_goal'));
     case 'CREATE_QR_CODE': return h('p', { class: 'result' }, 'QR ✓');
     case 'DECLARE_CASH_ENTRY': return h('p', { class: 'result' }, tr('result_cash'));
+    case 'DECLARE_SUPPLIER_DEBT': return h('p', { class: 'result' }, tr('result_supplier'));
     case 'REQUEST_CREDIT_CALLBACK': return h('p', { class: 'result' }, tr('result_callback'));
     default: return null;
   }
@@ -516,6 +537,181 @@ function renderInsights() {
   );
 }
 
+// ---------- CARNET (money customers owe the shop: the paper "kridi" notebook) ----------
+function toast(text) {
+  S.toast = text;
+  renderCarnet();
+  if (S.autoRead) speak(text);
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => { S.toast = null; renderCarnet(); }, 6000);
+}
+const ageDays = (iso) => {
+  const today = S.carnet?.receivables?.as_of;
+  return today ? Math.max(0, Math.round((Date.parse(today) - Date.parse(iso)) / 86400000)) : 0;
+};
+
+// Photo -> smaller JPEG in the browser (max 1280 px, quality 0.8) before it leaves the phone.
+async function shrinkPhoto(file) {
+  const dataUrl = await new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+  const img = new Image();
+  await new Promise((resolve, reject) => {
+    img.onload = resolve;
+    img.onerror = reject;
+    img.src = dataUrl;
+  });
+  const k = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement('canvas');
+  c.width = Math.round(img.naturalWidth * k);
+  c.height = Math.round(img.naturalHeight * k);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.8);
+}
+
+async function scanPhoto(file) {
+  if (!file) return;
+  S.scanning = true;
+  renderCarnet();
+  try {
+    const photo = await shrinkPhoto(file);
+    const r = await api('/api/carnet', { business_id: S.biz, scan: { mime: 'image/jpeg', image_base64: photo.split(',')[1] } });
+    if (r.error) throw new Error(r.error.message);
+    S.scan = { rows: r.extracted.map((x) => ({ ...x })), source: r.source, dropped: r.dropped, photo };
+    consoleNote(`Carnet scanné : ${r.extracted.length} ligne(s) · source ${r.source === 'gemini' ? 'Gemini (vision)' : 'démo hors ligne'} · rien n’est enregistré avant confirmation`);
+    if (S.autoRead) speak(tr('carnet.check'));
+  } catch {
+    S.scan = null;
+    toast(tr('carnet.error_photo'));
+  } finally {
+    S.scanning = false;
+    $('carnet-file').value = '';
+    renderCarnet();
+  }
+}
+
+async function confirmScan() {
+  const rows = S.scan.rows.filter((r) => r.customer_name && Number(r.amount) > 0).map((r) => ({ customer_name: r.customer_name, amount: Number(r.amount), date: r.date || undefined, note: r.note || undefined, source: 'scan' }));
+  if (!rows.length) return toast(tr('carnet.error'));
+  const r = await api('/api/carnet', { business_id: S.biz, add: rows });
+  if (r.error) return toast(tr('carnet.error'));
+  S.scan = null;
+  S.carnet = r;
+  consoleNote(`Carnet : ${rows.length - (r.errors?.length || 0)} dette(s) enregistrée(s), stockées sous l’identifiant haché du client · hors solde bancaire`);
+  await refresh();
+  toast(tr('carnet.saved'));
+}
+
+async function addByHand(e) {
+  e.preventDefault();
+  const f = e.target;
+  const amount = Number(String(f.amount.value).replace(/[\s,]/g, '').replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x660));
+  const r = await api('/api/carnet', { business_id: S.biz, add: { customer_name: f.who.value.trim(), amount } });
+  if (r.error) return toast(tr('carnet.error'));
+  S.carnet = r;
+  await refresh();
+}
+
+async function remindDebt(d, btn) {
+  btn.disabled = true;
+  const r = await api('/api/carnet', { business_id: S.biz, remind_id: d.id });
+  btn.disabled = false;
+  if (r.error) return toast(r.error.message);
+  consoleNote(`Mizan a préparé un lien de paiement CIH pour ${d.customer_name} (${money(d.amount)} MAD) · en attente de l’accord du client`);
+  await refresh();
+  toast(tr('carnet.reminder_ready'));
+  setTimeout(() => setTab('actions'), 900);
+}
+
+async function simulatePaid(d, btn) {
+  btn.disabled = true;
+  try {
+    const r = await api('/api/simulate-event', { business_id: S.biz, type: 'payment_link.paid', payment_link_id: d.payment_link_id });
+    showRun(r.response?.agent || { trace: [], proposals: [], flags: [], brain: [] }, `Webhook CIH payment_link.paid · signature HMAC ${r.signature_verified ? 'vérifiée' : 'REJETÉE'} · dette marquée payée`);
+    await refresh();
+    toast(tr('carnet.paid_now', { name: d.customer_name, amount: money(d.amount) }));
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function deleteDebt(id) {
+  await api('/api/carnet', { business_id: S.biz, delete_id: id });
+  await refresh();
+}
+
+function scanReview() {
+  const s = S.scan;
+  const rowInput = (row, key, attrs = {}) => h('input', { value: row[key] ?? '', 'aria-label': tr(`carnet.${key === 'customer_name' ? 'name' : key}`), dir: key === 'customer_name' ? 'auto' : 'ltr', ...attrs, on: { input: (e) => { row[key] = e.target.value; } } });
+  return h('section', { class: 'scan-review' },
+    s.photo ? h('img', { src: s.photo, alt: '' }) : null,
+    h('span', { class: 'scan-src' }, s.source === 'gemini' ? tr('carnet.from_ai') : tr('carnet.from_demo')),
+    h('p', { class: 'hint' }, tr('carnet.check'), s.dropped ? ` ${tr('carnet.dropped', { n: s.dropped })}` : ''),
+    h('div', { class: 'scan-labels' }, h('span', {}, tr('carnet.name')), h('span', {}, tr('carnet.amount')), h('span', {}, tr('carnet.date')), h('span', {})),
+    ...s.rows.map((row, i) => h('div', { class: 'scan-row' },
+      rowInput(row, 'customer_name', { maxlength: '60' }),
+      rowInput(row, 'amount', { inputmode: 'decimal', maxlength: '8' }),
+      rowInput(row, 'date', { type: 'date' }),
+      h('button', { type: 'button', class: 'x', 'aria-label': tr('carnet.remove_row'), on: { click: () => { s.rows.splice(i, 1); renderCarnet(); } } }, '✕'))),
+    h('div', { class: 'row' },
+      h('button', { type: 'button', class: 'btn btn-primary', on: { click: confirmScan } }, `${tr('carnet.confirm')} (${s.rows.length})`),
+      h('button', { type: 'button', class: 'btn btn-quiet', on: { click: () => { S.scan = null; renderCarnet(); } } }, tr('carnet.discard'))));
+}
+
+function debtItem(d) {
+  const remind = h('button', { type: 'button', class: 'btn', on: { click: (e) => remindDebt(d, e.currentTarget) } }, tr('carnet.remind'));
+  const pay = h('button', { type: 'button', class: 'btn btn-quiet', on: { click: (e) => simulatePaid(d, e.currentTarget) } }, tr('carnet.simulate_pay'));
+  return h('li', { class: `debt ${d.status}` },
+    h('span', { class: 'who', dir: 'auto' }, d.customer_name, h('span', { class: `tag ${d.status}` }, tr(`carnet.status.${d.status}`))),
+    h('span', { class: 'amt', dir: 'ltr' }, `${money(d.amount)} DH`),
+    h('span', { class: 'meta', dir: 'auto' }, [dm(d.date), tr('carnet.age', { n: ageDays(d.date) }), d.note].filter(Boolean).join(' · ')),
+    h('span', {}),
+    d.status === 'paid' ? null : h('div', { class: 'row' },
+      d.status === 'open' ? remind : null,
+      d.status === 'reminded' && d.payment_link_id ? pay : null,
+      h('button', { type: 'button', class: 'link-btn', on: { click: () => deleteDebt(d.id) } }, tr('carnet.delete'))));
+}
+
+function renderCarnet() {
+  const v = $('view-carnet');
+  if (!v) return;
+  const c = S.carnet;
+  const rcv = c?.receivables;
+  const kids = [];
+  if (rcv) {
+    const cs = rcv.covers_shortfall;
+    const old = rcv.oldest[0];
+    const headText = rcv.count_open ? `${tr('carnet.owed')} ${money(rcv.total_open)} DH. ${tr('carnet.customers', { n: rcv.customers_open })}.` : tr('carnet.empty');
+    kids.push(h('section', { class: 'carnet-head' },
+      h('h3', {}, tr('carnet.title')),
+      rcv.count_open
+        ? [h('p', { class: 'carnet-sub' }, tr('carnet.owed')),
+          h('p', { class: 'carnet-total', dir: 'ltr' }, money(rcv.total_open), h('small', {}, 'DH')),
+          h('p', { class: 'carnet-sub' }, `${tr('carnet.customers', { n: rcv.customers_open })}${old ? ` · ${tr('carnet.oldest', { name: old.customer_name, days: old.age_days })}` : ''}`),
+          cs ? h('p', { class: `carnet-cover ${cs.covers ? '' : 'partly'}` }, tr(cs.covers ? 'carnet.covers' : 'carnet.partly', { date: dm(cs.shortfall_date) })) : null]
+        : h('p', { class: 'carnet-sub' }, tr('carnet.empty')),
+      updatedLine(rcv.updated_at),
+      speakBtn(`${headText} ${cs ? tr(cs.covers ? 'carnet.covers' : 'carnet.partly', { date: dm(cs.shortfall_date) }) : ''}`)));
+  }
+  kids.push(h('button', { type: 'button', class: 'btn btn-scan', disabled: S.scanning || null, on: { click: () => $('carnet-file').click() } }, S.scanning ? tr('carnet.scanning') : tr('carnet.scan')));
+  if (S.scan) kids.push(scanReview());
+  if (S.toast) kids.push(h('p', { class: 'toast', role: 'status' }, S.toast));
+  const debts = c?.carnet || [];
+  const open = debts.filter((d) => d.status !== 'paid');
+  const paid = debts.filter((d) => d.status === 'paid');
+  if (open.length) kids.push(h('h3', { class: 'section-title' }, tr('carnet.list')), h('ul', { class: 'debt-list' }, ...open.map(debtItem)));
+  kids.push(h('form', { class: 'add-debt', on: { submit: addByHand } },
+    h('input', { name: 'who', placeholder: tr('carnet.name'), maxlength: '60', required: true, dir: 'auto', 'aria-label': tr('carnet.name') }),
+    h('input', { name: 'amount', placeholder: 'DH', inputmode: 'decimal', maxlength: '8', required: true, dir: 'ltr', 'aria-label': tr('carnet.amount') }),
+    h('button', { type: 'submit', class: 'btn' }, tr('carnet.add'))));
+  if (paid.length) kids.push(h('h3', { class: 'section-title' }, tr('carnet.history')), h('ul', { class: 'debt-list' }, ...paid.slice(0, 10).map(debtItem)));
+  kids.push(h('p', { class: 'hint' }, tr('carnet.note')));
+  fill(v, ...kids);
+}
+
 // ---------- console (behind the scenes) ----------
 function showRun(r, label) {
   S.lastRun = { r, label };
@@ -526,7 +722,6 @@ function consoleNote(text) {
   renderConsole();
 }
 function renderConsole() {
-  if (!$('run')) return; // the /demo page has no behind-the-scenes panel
   const run = $('run');
   if (S.lastRun) {
     const { r, label } = S.lastRun;
@@ -560,12 +755,117 @@ function renderHead() {
   $('avatar').textContent = p.owner_first_name.slice(0, 1);
 }
 
+// ---------- "JE DOIS": what the shop owes suppliers and lenders ----------
+async function debtsCall(body, okText) {
+  const r = await api('/api/payables', { business_id: S.biz, ...body });
+  if (r.error) {
+    S.debtsToast = r.error.message && /left to pay|between|after the purchase/.test(r.error.message) ? `${tr('debts.error')} (${r.error.message})` : tr('debts.error');
+    renderDebts();
+    return false;
+  }
+  S.debts = r;
+  S.payPart = null;
+  S.debtsToast = okText || null;
+  await refresh(); // the forecast and the score change too
+  if (okText && S.autoRead) speak(okText);
+  return true;
+}
+function supplierItem(d) {
+  const today = S.debts.summary.as_of;
+  const left = Math.round((d.amount - (d.paid || 0)) * 100) / 100;
+  const days = Math.round((Date.parse(d.due_date) - Date.parse(today)) / 86400000);
+  const st = d.status === 'paid' ? 'paid' : days < 0 ? 'late' : days <= 7 ? 'soon' : 'open';
+  const when = d.status === 'paid' ? `${tr('debts.status.paid')} · ${dm(d.paid_at.slice(0, 10))}` : days < 0 ? tr('debts.late', { n: -days }) : days === 0 ? tr('debts.due_today') : tr('debts.due_in', { n: days });
+  const part = S.payPart === d.id
+    ? h('form', { class: 'add-debt pay-part', on: { submit: (e) => { e.preventDefault(); debtsCall({ pay: { id: d.id, amount: Number(String(e.target.amt.value).replace(/[\s,]/g, '')) } }, tr('debts.paid_ok')); } } },
+      h('input', { name: 'amt', placeholder: tr('debts.part_amount'), inputmode: 'decimal', maxlength: '9', required: true, dir: 'ltr', 'aria-label': tr('debts.part_amount') }),
+      h('button', { type: 'submit', class: 'btn' }, '✓'))
+    : null;
+  return h('li', { class: `debt sup ${st}` },
+    h('span', { class: 'who', dir: 'auto' }, d.supplier_name, h('span', { class: `tag ${st}` }, tr(`debts.status.${st}`))),
+    h('span', { class: 'amt', dir: 'ltr' }, `${money(d.status === 'paid' ? d.amount : left)} DH`),
+    h('span', { class: 'meta', dir: 'auto' }, [`${tr('debts.due')} ${dm(d.due_date)}`, when, d.paid > 0 && d.status !== 'paid' ? tr('debts.left', { amount: money(left) }) : null, d.note].filter(Boolean).join(' · ')),
+    h('span', {}),
+    d.status === 'paid' ? null : h('div', { class: 'row' },
+      h('button', { type: 'button', class: 'btn', on: { click: () => debtsCall({ pay: { id: d.id } }, tr('debts.paid_ok')) } }, tr('debts.pay_all')),
+      h('button', { type: 'button', class: 'btn btn-quiet', on: { click: () => { S.payPart = S.payPart === d.id ? null : d.id; renderDebts(); } } }, tr('debts.pay_part')),
+      h('button', { type: 'button', class: 'link-btn', on: { click: () => debtsCall({ delete_id: d.id }) } }, tr('debts.delete'))),
+    part);
+}
+function loanItem(l, cih) {
+  return h('li', { class: 'debt loan' },
+    h('span', { class: 'who', dir: 'auto' }, cih ? `${l.lender} · ${tr('debts.loan_cih')}` : l.lender),
+    h('span', { class: 'amt', dir: 'ltr' }, `${money(l.monthly_payment)} DH`),
+    h('span', { class: 'meta', dir: 'auto' }, [tr('debts.loan_month', { amount: money(l.monthly_payment), day: l.day_of_month }), cih ? null : tr('debts.loan_left', { amount: money(l.remaining_amount) })].filter(Boolean).join(' · ')),
+    h('span', {}),
+    cih ? null : h('div', { class: 'row' }, h('button', { type: 'button', class: 'link-btn', on: { click: () => debtsCall({ delete_loan_id: l.loan_id }) } }, tr('debts.delete'))));
+}
+function renderDebts() {
+  const v = $('view-debts');
+  if (!v) return;
+  const D = S.debts;
+  if (!D) return fill(v, h('p', { class: 'hint' }, tr('debts.error')));
+  const s = D.summary.suppliers;
+  const loans = D.summary.loans;
+  const kids = [];
+  const nx = s.next_due;
+  const headText = s.count_open ? `${tr('debts.owe')} ${money(s.total_owed)} DH. ${s.overdue.length ? tr('debts.overdue_n', { n: s.overdue.length }) : nx ? tr('debts.next', { name: nx.supplier_name, amount: money(nx.left), date: dm(nx.due_date) }) : ''}` : tr('debts.empty');
+  kids.push(h('section', { class: `carnet-head debts-head ${s.overdue.length ? 'late' : ''}` },
+    h('h3', {}, tr('debts.title')),
+    s.count_open
+      ? [h('p', { class: 'carnet-sub' }, tr('debts.owe')),
+        h('p', { class: 'carnet-total', dir: 'ltr' }, money(s.total_owed), h('small', {}, 'DH')),
+        h('p', { class: `carnet-sub ${s.overdue.length ? 'late-text' : ''}` }, s.overdue.length ? tr('debts.overdue_n', { n: s.overdue.length }) : nx ? tr('debts.next', { name: nx.supplier_name, amount: money(nx.left), date: dm(nx.due_date) }) : '')]
+      : h('p', { class: 'carnet-sub' }, tr('debts.empty')),
+    updatedLine(D.summary.updated_at),
+    speakBtn(headText)));
+  // score effect
+  const cf = D.credit_factor;
+  if (cf) {
+    const pct = Math.round((cf.points / cf.max) * 100);
+    const scoreText = `${tr('debts.score_line', { points: Math.round(cf.points) })}. ${cf.value.no_credit_history ? tr('debts.score_none') : tr('debts.score_hint')}`;
+    kids.push(h('section', { class: 'credit-score' },
+      h('p', { class: 'k' }, tr('debts.score_title')),
+      h('p', { class: 'v' }, tr('debts.score_line', { points: Math.round(cf.points) })),
+      h('div', { class: 'bar', role: 'img', 'aria-label': `${Math.round(cf.points)} / 15` }, h('span', { style: `width:${pct}%` })),
+      h('p', { class: 'hint' }, cf.value.no_credit_history ? tr('debts.score_none') : tr('debts.score_hint')),
+      speakBtn(scoreText)));
+  }
+  if (S.debtsToast) kids.push(h('p', { class: 'toast', role: 'status' }, S.debtsToast));
+  const open = D.suppliers.filter((d) => d.status !== 'paid');
+  const paid = D.suppliers.filter((d) => d.status === 'paid');
+  kids.push(h('h3', { class: 'section-title' }, tr('debts.suppliers')));
+  if (open.length) kids.push(h('ul', { class: 'debt-list' }, ...open.map(supplierItem)));
+  const due0 = (() => { const d = new Date(Date.parse(D.summary.as_of) + 29 * 86400000); return d.toISOString().slice(0, 10); })();
+  kids.push(h('p', { class: 'field-label' }, tr('debts.add_title')),
+    h('form', { class: 'add-debt add-sup', on: { submit: (e) => { e.preventDefault(); const f = e.target; debtsCall({ add_supplier: { supplier_name: f.who.value.trim(), amount: Number(String(f.amount.value).replace(/[\s,]/g, '')), due_date: f.due.value || undefined } }); } } },
+      h('input', { name: 'who', placeholder: tr('debts.supplier'), maxlength: '60', required: true, dir: 'auto', 'aria-label': tr('debts.supplier') }),
+      h('input', { name: 'amount', placeholder: 'DH', inputmode: 'decimal', maxlength: '9', required: true, dir: 'ltr', 'aria-label': tr('debts.amount') }),
+      h('input', { name: 'due', type: 'date', value: due0, min: D.summary.as_of, 'aria-label': tr('debts.due') }),
+      h('button', { type: 'submit', class: 'btn' }, tr('debts.add'))));
+  kids.push(h('h3', { class: 'section-title' }, tr('debts.loans')));
+  const loanRows = [...loans.cih_detected.map((l) => loanItem(l, true)), ...loans.declared.map((l) => loanItem(l, false))];
+  kids.push(loanRows.length ? h('ul', { class: 'debt-list' }, ...loanRows) : h('p', { class: 'hint' }, tr('debts.loan_none')));
+  kids.push(h('p', { class: 'field-label' }, tr('debts.loan_add_title')),
+    h('form', { class: 'add-debt add-loan', on: { submit: (e) => { e.preventDefault(); const f = e.target; debtsCall({ add_loan: { lender: f.lender.value.trim(), remaining_amount: Number(String(f.rem.value).replace(/[\s,]/g, '')), monthly_payment: Number(String(f.mon.value).replace(/[\s,]/g, '')), day_of_month: f.day.value ? Number(f.day.value) : undefined } }); } } },
+      h('input', { name: 'lender', placeholder: tr('debts.lender'), maxlength: '60', required: true, dir: 'auto', 'aria-label': tr('debts.lender') }),
+      h('input', { name: 'rem', placeholder: tr('debts.remaining'), inputmode: 'decimal', maxlength: '9', required: true, dir: 'ltr', 'aria-label': tr('debts.remaining') }),
+      h('input', { name: 'mon', placeholder: tr('debts.monthly'), inputmode: 'decimal', maxlength: '8', required: true, dir: 'ltr', 'aria-label': tr('debts.monthly') }),
+      h('input', { name: 'day', placeholder: tr('debts.day'), inputmode: 'numeric', maxlength: '2', dir: 'ltr', 'aria-label': tr('debts.day') }),
+      h('button', { type: 'submit', class: 'btn' }, tr('debts.add'))));
+  if (paid.length) kids.push(h('h3', { class: 'section-title' }, tr('debts.history')), h('ul', { class: 'debt-list' }, ...paid.slice(-10).reverse().map(supplierItem)));
+  kids.push(h('p', { class: 'hint' }, tr('debts.note')));
+  fill(v, ...kids);
+}
+
 function renderAll() {
   renderHead();
   renderHome();
   renderChat();
   renderActions();
   renderInsights();
+  renderCarnet();
+  renderDebts();
   renderConsole();
 }
 
@@ -605,6 +905,7 @@ async function boot() {
     ask(text);
   });
   $('cash-form').addEventListener('submit', saveCash);
+  $('carnet-file').addEventListener('change', (e) => scanPhoto(e.target.files?.[0]));
   $('cash-cancel').addEventListener('click', () => $('cash-dialog').close());
   if (SR) $('mic').addEventListener('click', toggleMic);
   else $('mic').hidden = true;
@@ -615,7 +916,9 @@ async function boot() {
     await refresh();
   }));
   $('demo-reset').addEventListener('click', () => withBusy($('demo-reset'), async () => {
-    S.data = await api('/api/state', { business_id: S.biz, reset: true });
+    await api('/api/state', { business_id: S.biz, reset: true });
+    S.scan = null;
+    await loadState();
     S.chats[S.biz] = [];
     S.lastRun = null;
     fill($('run'), h('p', { class: 'muted' }, 'Démo réinitialisée.'));
@@ -626,6 +929,7 @@ async function boot() {
     S.biz = e.target.value;
     localStorage.setItem('mz_biz', S.biz);
     S.lastRun = null;
+    S.scan = null;
     await loadState();
     S.lang = UI_LANG_FOR[S.data.profile.preferred_language] || 'fr';
     localStorage.setItem('mz_lang', S.lang);

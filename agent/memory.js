@@ -18,6 +18,8 @@ const empty = () => ({
   seen_alerts: {}, // alert key -> first notified date
   processed_events: [], // webhook event ids (dedupe)
   cash_entries: [], // cash the owner declared: { id, date, direction, amount, category, created_at }
+  payables: { suppliers: [], loans: [] }, // what the shop owes: supplier debts { id, supplier_name, amount, paid, due_date, … } and declared loans
+  carnet: [], // debts from the paper notebook: { id, customer_name, amount, date, note, status, payment_link_id, created_at, paid_at, source }
   last_sync: null, // last batch import of CIH data
   audit: [], // { at, actor, action, detail, hash, prev }
 });

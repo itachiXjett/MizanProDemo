@@ -15,6 +15,8 @@ const ROUTES = {
   '/api/approve': '../netlify/functions/approve.mjs',
   '/api/state': '../netlify/functions/state.mjs',
   '/api/cash': '../netlify/functions/cash.mjs',
+  '/api/carnet': '../netlify/functions/carnet.mjs',
+  '/api/payables': '../netlify/functions/payables.mjs',
   '/api/webhook': '../netlify/functions/webhook.mjs',
   '/api/simulate-event': '../netlify/functions/simulate-event.mjs',
 };
@@ -34,10 +36,7 @@ http.createServer(async (req, res) => {
       res.end(Buffer.from(await r.arrayBuffer()));
       return;
     }
-    // folders serve their index.html (e.g. /demo -> web/demo/index.html)
-    let path = url.pathname.endsWith('/') ? `${url.pathname}index.html` : url.pathname;
-    if (path === '/demo') path = '/demo/index.html';
-    const rel = normalize(path).replace(/^(\.\.[/\\])+/, '');
+    const rel = normalize(url.pathname === '/' ? '/index.html' : url.pathname).replace(/^(\.\.[/\\])+/, '');
     const file = join('web', rel);
     if (!file.startsWith('web') || !existsSync(file)) {
       res.writeHead(404).end('Not found');

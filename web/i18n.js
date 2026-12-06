@@ -311,6 +311,168 @@ const EXTRA = {
     result_cash: 'تسجل فالكارني ديال الكاش.', result_callback: 'الطلب تصيفط: مستشار CIH غادي يعيط ليك.',
   },
 };
+// ---------- additions: Carnet du Hanout (money customers owe the shop) ----------
+const CARNET = {
+  fr: {
+    tab_carnet: 'Carnet',
+    carnet: {
+      title: '📒 Carnet (kridi)', owed: 'Vos clients vous doivent', customers: '{n} client(s)', oldest: 'Le plus ancien : {name}, depuis {days} jours',
+      covers: '✅ S’ils paient, ça couvre le manque du {date}.', partly: '💡 Ça réduit le manque du {date}.',
+      scan: '📷 Scanner le carnet', add: '+ Ajouter à la main', scanning: 'Mizan lit votre carnet…',
+      check: 'Vérifiez chaque ligne avant d’enregistrer.', confirm: '✓ Tout confirmer', discard: 'Annuler',
+      from_demo: 'Lecture démo (hors ligne)', from_ai: 'Lu par l’IA', dropped: '{n} ligne(s) illisible(s) ignorée(s).',
+      name: 'Nom', amount: 'Montant (DH)', date: 'Date', save: 'Enregistrer',
+      remind: '📨 Rappeler', simulate_pay: '🧪 Simuler le paiement', delete: 'Supprimer', remove_row: 'Retirer',
+      status: { open: 'À payer', reminded: 'Rappel envoyé', paid: 'Payé ✓' },
+      age: 'il y a {n} j', empty: 'Aucune dette notée. Scannez une page de votre carnet.',
+      note: 'Argent que vos clients vous doivent. Ce n’est pas dans votre solde bancaire.',
+      error: 'Vérifiez le nom et le montant.', error_photo: 'Photo illisible. Réessayez avec plus de lumière.',
+      saved: 'Carnet enregistré.', reminder_ready: 'Rappel prêt : validez-le dans « À valider ».', paid_now: '{name} a payé {amount} DH.',
+      home_line: '📒 Vos clients vous doivent {amount} DH', open_carnet: 'Ouvrir le carnet',
+      list: 'Qui vous doit ?', history: 'Déjà payé',
+    },
+    alerts: { money_owed: 'Vos clients vous doivent {amount} DH (carnet). Le plus ancien : {name}, depuis {days} jours.{cover}', money_owed_cover: ' S’ils paient, ça couvre le manque prévu.' },
+    advice: { remind_customers_with_payment_link: 'Envoyez un rappel poli avec un lien de paiement CIH.' },
+    result_reminder: 'Message à envoyer',
+    suggestions_carnet: 'Qui me doit de l’argent ?',
+  },
+  en: {
+    tab_carnet: 'Carnet',
+    carnet: {
+      title: '📒 Carnet (kridi)', owed: 'Customers owe you', customers: '{n} customer(s)', oldest: 'Oldest: {name}, {days} days',
+      covers: '✅ If they pay, it covers the gap on {date}.', partly: '💡 It reduces the gap on {date}.',
+      scan: '📷 Scan carnet', add: '+ Add by hand', scanning: 'Mizan is reading your carnet…',
+      check: 'Check every line before saving.', confirm: '✓ Confirm all', discard: 'Cancel',
+      from_demo: 'Demo reading (offline)', from_ai: 'Read by AI', dropped: '{n} unreadable line(s) skipped.',
+      name: 'Name', amount: 'Amount (DH)', date: 'Date', save: 'Save',
+      remind: '📨 Remind', simulate_pay: '🧪 Simulate payment', delete: 'Delete', remove_row: 'Remove',
+      status: { open: 'To pay', reminded: 'Reminder sent', paid: 'Paid ✓' },
+      age: '{n} d ago', empty: 'No debts yet. Scan a page of your carnet.',
+      note: 'Money customers owe you. It is not in your bank balance.',
+      error: 'Check the name and amount.', error_photo: 'Photo unreadable. Try again with more light.',
+      saved: 'Carnet saved.', reminder_ready: 'Reminder ready: approve it in "To approve".', paid_now: '{name} paid {amount} DH.',
+      home_line: '📒 Customers owe you {amount} DH', open_carnet: 'Open carnet',
+      list: 'Who owes you?', history: 'Already paid',
+    },
+    alerts: { money_owed: 'Customers owe you {amount} DH (carnet). Oldest: {name}, {days} days.{cover}', money_owed_cover: ' If they pay, it covers the coming gap.' },
+    advice: { remind_customers_with_payment_link: 'Send a polite reminder with a CIH payment link.' },
+    result_reminder: 'Message to send',
+    suggestions_carnet: 'Who owes me money?',
+  },
+  ar: {
+    tab_carnet: 'الكارني',
+    carnet: {
+      title: '📒 الكارني (الكريدي)', owed: 'الكليان خاصهم يردو ليك', customers: '{n} كليان', oldest: 'الأقدم: {name}، هادي {days} يوم',
+      covers: '✅ إلا خلصو، غادي يغطيو الخصاص ديال {date}.', partly: '💡 غادي ينقص من الخصاص ديال {date}.',
+      scan: '📷 سكاني الكارني', add: '+ زيد باليد', scanning: 'ميزان كيقرا الكارني ديالك…',
+      check: 'شوف كل سطر قبل ما تسجل.', confirm: '✓ أكد كلشي', discard: 'لغي',
+      from_demo: 'قراءة ديمو (بلا أنترنيت)', from_ai: 'قراه الذكاء الاصطناعي', dropped: '{n} سطر ما تقراش.',
+      name: 'السمية', amount: 'المبلغ (درهم)', date: 'التاريخ', save: 'سجل',
+      remind: '📨 فكرو', simulate_pay: '🧪 جرب الخلاص', delete: 'مسح', remove_row: 'حيد',
+      status: { open: 'باقي ما خلص', reminded: 'تصيفط التذكير', paid: 'خلص ✓' },
+      age: 'هادي {n} يوم', empty: 'ما كاين حتى كريدي. سكاني صفحة من الكارني ديالك.',
+      note: 'الفلوس اللي الكليان خاصهم يردو ليك. ماشي فالحساب ديال البنك.',
+      error: 'شوف السمية والمبلغ.', error_photo: 'التصويرة ما بانتش. عاود بضو كثر.',
+      saved: 'الكارني تسجل.', reminder_ready: 'التذكير واجد: أكدو ف "للموافقة".', paid_now: '{name} خلص {amount} درهم.',
+      home_line: '📒 الكليان خاصهم يردو ليك {amount} درهم', open_carnet: 'حل الكارني',
+      list: 'شكون خاصو يرد ليك؟', history: 'خلصو',
+    },
+    alerts: { money_owed: 'الكليان خاصهم يردو ليك {amount} درهم (الكارني). الأقدم: {name}، هادي {days} يوم.{cover}', money_owed_cover: ' إلا خلصو، غادي يغطيو الخصاص.' },
+    advice: { remind_customers_with_payment_link: 'صيفط تذكير بالظريف مع لينك ديال الخلاص من CIH.' },
+    result_reminder: 'الميساج اللي غادي تصيفط',
+    suggestions_carnet: 'شكون خاصو يرد ليا الفلوس؟',
+  },
+};
+for (const k of ['fr', 'en', 'ar']) EXTRA[k] = { ...EXTRA[k], ...CARNET[k], carnet: CARNET[k].carnet, alerts: { ...EXTRA[k].alerts, ...CARNET[k].alerts }, advice: { ...EXTRA[k].advice, ...CARNET[k].advice } };
+
+// ---------- additions: "Je dois" (what the shop owes suppliers and lenders) ----------
+const DEBTS = {
+  fr: {
+    tab_debts: 'Je dois',
+    debts: {
+      title: '🧾 Ce que je dois', owe: 'Vous devez à vos fournisseurs', next: 'Prochain : {name}, {amount} DH, le {date}', overdue_n: '{n} paiement(s) en retard',
+      suppliers: 'Fournisseurs', add_title: 'J’ai acheté à crédit', supplier: 'Fournisseur', amount: 'Montant (DH)', due: 'À payer le', add: '+ Ajouter',
+      pay_all: '✓ J’ai tout payé', pay_part: 'Payé une partie', part_amount: 'Combien (DH) ?', left: 'reste {amount} DH', paid_ok: 'Paiement noté. Merci !',
+      due_in: 'dans {n} j', due_today: 'aujourd’hui', late: 'en retard de {n} j', status: { open: 'À payer', late: 'En retard', soon: 'Bientôt', paid: 'Payé ✓' },
+      loans: 'Crédits', loan_cih: 'Crédit CIH (vu sur le compte)', loan_month: '{amount} DH / mois, vers le {day}', loan_left: 'reste {amount} DH',
+      loan_add_title: 'Ajouter un autre crédit', lender: 'Prêteur (ex. Al Amana)', remaining: 'Reste à payer (DH)', monthly: 'Par mois (DH)', day: 'Jour', loan_none: 'Aucun crédit.',
+      score_title: 'Effet sur votre score', score_line: 'Crédits et dettes : {points} / 15 points', score_hint: 'Payer fournisseurs et crédits à temps fait monter votre Mizan Score. Un retard le fait baisser.',
+      score_none: 'Pas encore d’historique de crédit : un remboursement à temps vous fera gagner des points.',
+      empty: 'Rien à payer. Si vous achetez à crédit, ajoutez-le ici : Mizan vous rappellera avant la date.',
+      history: 'Déjà payé', delete: 'Supprimer', error: 'Vérifiez le nom, le montant et la date.',
+      note: 'Ces montants sont dans la prévision de votre compte : Mizan vous prévient si l’argent ne suffit pas.',
+      home_line: 'Vous devez {amount} DH à vos fournisseurs',
+    },
+    factors: { credit: 'Crédits et dettes payés à temps' },
+    tips: { credit: 'payer fournisseurs et crédits à temps' },
+    alerts: {
+      supplier_overdue: '{count} paiement(s) fournisseur en retard : {amount} DH. Le plus ancien : {name}.',
+      supplier_due_soon: 'À payer {when} : {name}, {amount} DH.{ok}', supplier_ok: ' Vous avez assez.', supplier_short: ' Attention, le compte risque d’être juste.',
+    },
+    advice: { pay_or_call_supplier: 'Payez, ou appelez le fournisseur pour fixer une nouvelle date.', keep_money_for_supplier: 'Gardez cet argent sur le compte.' },
+    action_types: { DECLARE_SUPPLIER_DEBT: 'Noter un achat à crédit' },
+    action_why: { DECLARE_SUPPLIER_DEBT: 'vous avez acheté à crédit ; Mizan le suivra et vous rappellera avant la date.' },
+    result_supplier: 'Ajouté dans « Je dois ».',
+    suggestions_debts: 'Combien je dois à mes fournisseurs ?',
+  },
+  en: {
+    tab_debts: 'I owe',
+    debts: {
+      title: '🧾 What I owe', owe: 'You owe your suppliers', next: 'Next: {name}, {amount} DH, on {date}', overdue_n: '{n} late payment(s)',
+      suppliers: 'Suppliers', add_title: 'I bought on credit', supplier: 'Supplier', amount: 'Amount (DH)', due: 'Due on', add: '+ Add',
+      pay_all: '✓ I paid it all', pay_part: 'Paid part', part_amount: 'How much (DH)?', left: '{amount} DH left', paid_ok: 'Payment saved. Thank you!',
+      due_in: 'in {n} d', due_today: 'today', late: '{n} d late', status: { open: 'To pay', late: 'Late', soon: 'Soon', paid: 'Paid ✓' },
+      loans: 'Loans', loan_cih: 'CIH loan (seen on the account)', loan_month: '{amount} DH / month, around day {day}', loan_left: '{amount} DH left',
+      loan_add_title: 'Add another loan', lender: 'Lender (e.g. Al Amana)', remaining: 'Left to pay (DH)', monthly: 'Per month (DH)', day: 'Day', loan_none: 'No loans.',
+      score_title: 'Effect on your score', score_line: 'Loans and debts: {points} / 15 points', score_hint: 'Paying suppliers and loans on time raises your Mizan Score. Paying late lowers it.',
+      score_none: 'No credit history yet: repaying on time will earn you points.',
+      empty: 'Nothing to pay. If you buy on credit, add it here: Mizan reminds you before the date.',
+      history: 'Already paid', delete: 'Delete', error: 'Check the name, amount and date.',
+      note: 'These amounts are in your account forecast: Mizan warns you if the money will not be enough.',
+      home_line: 'You owe suppliers {amount} DH',
+    },
+    factors: { credit: 'Loans and debts paid on time' },
+    tips: { credit: 'pay suppliers and loans on time' },
+    alerts: {
+      supplier_overdue: '{count} late supplier payment(s): {amount} DH. Oldest: {name}.',
+      supplier_due_soon: 'To pay {when}: {name}, {amount} DH.{ok}', supplier_ok: ' You have enough.', supplier_short: ' Careful, money may be tight.',
+    },
+    advice: { pay_or_call_supplier: 'Pay, or call the supplier to agree a new date.', keep_money_for_supplier: 'Keep this money on the account.' },
+    action_types: { DECLARE_SUPPLIER_DEBT: 'Save a purchase on credit' },
+    action_why: { DECLARE_SUPPLIER_DEBT: 'you bought on credit; Mizan will track it and remind you before the date.' },
+    result_supplier: 'Added to "I owe".',
+    suggestions_debts: 'How much do I owe my suppliers?',
+  },
+  ar: {
+    tab_debts: 'عليا',
+    debts: {
+      title: '🧾 شنو عليا', owe: 'عليك للموردين', next: 'الجاي: {name}، {amount} درهم، نهار {date}', overdue_n: '{n} خلصة متأخرة',
+      suppliers: 'الموردين', add_title: 'شريت بالكريدي', supplier: 'المورد', amount: 'شحال (درهم)', due: 'نخلص نهار', add: '+ زيد',
+      pay_all: '✓ خلصت كلشي', pay_part: 'خلصت شوية', part_amount: 'شحال (درهم)؟', left: 'باقي {amount} درهم', paid_ok: 'الخلصة تسجلات. شكرا!',
+      due_in: 'من دابا {n} يوم', due_today: 'اليوم', late: 'متأخر ب {n} يوم', status: { open: 'خاصو يتخلص', late: 'متأخر', soon: 'قريب', paid: 'مخلص ✓' },
+      loans: 'الكريديات', loan_cih: 'كريدي CIH (باين فالحساب)', loan_month: '{amount} درهم فالشهر، تقريبا نهار {day}', loan_left: 'باقي {amount} درهم',
+      loan_add_title: 'زيد كريدي آخر', lender: 'شكون سلفك (مثلا الأمانة)', remaining: 'شحال باقي (درهم)', monthly: 'فالشهر (درهم)', day: 'النهار', loan_none: 'ما كاين حتى كريدي.',
+      score_title: 'التأثير على السكور', score_line: 'الكريديات والديون: {points} / 15 نقطة', score_hint: 'إلا خلصتي الموردين والكريدي فالوقت، السكور كيطلع. التأخير كيطيحو.',
+      score_none: 'مازال ما عندك تاريخ ديال الكريدي: الخلاص فالوقت غادي يزيدك نقط.',
+      empty: 'ما عليك والو. إلا شريتي بالكريدي، زيدو هنا: ميزان يفكرك قبل النهار.',
+      history: 'مخلصين', delete: 'مسح', error: 'شوف السمية، المبلغ والتاريخ.',
+      note: 'هاد المبالغ داخلة فالتوقعات ديال الحساب: ميزان يعلمك إلا ما كفاتش الفلوس.',
+      home_line: 'عليك {amount} درهم للموردين',
+    },
+    factors: { credit: 'الكريدي والديون مخلصين فالوقت' },
+    tips: { credit: 'خلص الموردين والكريدي فالوقت' },
+    alerts: {
+      supplier_overdue: '{count} خلصة للموردين متأخرة: {amount} درهم. الأقدم: {name}.',
+      supplier_due_soon: 'خاصك تخلص {when}: {name}، {amount} درهم.{ok}', supplier_ok: ' عندك اللي يكفي.', supplier_short: ' رد البال، الفلوس قد تكون قليلة.',
+    },
+    advice: { pay_or_call_supplier: 'خلص، ولا عيط للمورد وتفاهم على نهار جديد.', keep_money_for_supplier: 'خلي هاد الفلوس فالحساب.' },
+    action_types: { DECLARE_SUPPLIER_DEBT: 'سجل شرية بالكريدي' },
+    action_why: { DECLARE_SUPPLIER_DEBT: 'شريتي بالكريدي؛ ميزان غادي يتبعها ويفكرك قبل النهار.' },
+    result_supplier: 'تزادت ف "عليا".',
+    suggestions_debts: 'شحال عليا للموردين؟',
+  },
+};
+
 const deepMerge = (target, src) => {
   for (const [k, v] of Object.entries(src)) {
     if (v && typeof v === 'object' && !Array.isArray(v)) target[k] = deepMerge({ ...(target[k] || {}) }, v);
@@ -322,7 +484,13 @@ deepMerge(fr, EXTRA.fr);
 deepMerge(en, EXTRA.en);
 deepMerge(ar, EXTRA.ar);
 deepMerge(tzm, EXTRA.fr);
+deepMerge(fr, DEBTS.fr);
+deepMerge(en, DEBTS.en);
+deepMerge(ar, DEBTS.ar);
+deepMerge(tzm, DEBTS.fr);
 deepMerge(tzm, { listen: '🔊 ⵙⵍ', cash: { open: '💵 Cash' } });
+for (const s of [fr, en, ar, tzm]) if (s.suggestions_carnet) s.suggestions = [s.suggestions_carnet, ...s.suggestions.slice(0, 3)];
+for (const s of [fr, en, ar, tzm]) if (s.suggestions_debts) s.suggestions = [s.suggestions[0], s.suggestions_debts, ...s.suggestions.slice(1, 3)];
 
 export const STRINGS = { ar, fr, en, tzm };
 export const UI_LANGS = ['ar', 'fr', 'en', 'tzm'];

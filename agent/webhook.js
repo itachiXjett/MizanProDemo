@@ -3,6 +3,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 import { ACCOUNTS } from '../cih/connector.js';
 import { loadMemory, saveMemory, audit } from './memory.js';
 import { runAgent } from './loop.js';
+import { markPaidByLink } from './carnet.js';
 
 export const SANDBOX_WEBHOOK_SECRET = 'whsec_sandbox_9f2c4e7a1b';
 const secret = () => process.env.CIH_WEBHOOK_SECRET || SANDBOX_WEBHOOK_SECRET;
@@ -39,8 +40,11 @@ export async function handleWebhook(rawBody, signatureHeader, { toleranceSec = 3
   if (mem.processed_events.includes(event.id)) return { status: 200, body: { received: true, duplicate: true } };
   mem.processed_events.push(event.id);
   audit(mem, 'cih', 'WEBHOOK_RECEIVED', { id: event.id, type: event.type });
+  let debt = null;
+  if (event.type === 'payment_link.paid') debt = markPaidByLink(mem, businessId, event.data?.paymentLinkId, event.data?.amount?.value);
   await saveMemory(businessId, mem);
-  if (!EVENTS_THAT_WAKE_THE_AGENT.has(event.type)) return { status: 200, body: { received: true } };
+  const carnet = debt ? { debt_id: debt.id, status: debt.status, amount_left: debt.status === 'paid' ? 0 : debt.amount } : undefined;
+  if (!EVENTS_THAT_WAKE_THE_AGENT.has(event.type)) return { status: 200, body: { received: true, carnet } };
   const run = await runAgent({ businessId, trigger: { type: 'event', event } });
-  return { status: 200, body: { received: true, business_id: businessId, agent: run } };
+  return { status: 200, body: { received: true, business_id: businessId, carnet, agent: run } };
 }

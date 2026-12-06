@@ -1,11 +1,12 @@
 // Everything the dashboard needs in one call.
 import { executeTool } from '../tools/registry.js';
-import { getAccount, defaultAsOf, addDays, addMonths, setCashEntries, dataInfo } from '../tools/lib.js';
+import { getAccount, defaultAsOf, addDays, addMonths, setCashEntries, setCarnet, dataInfo } from '../tools/lib.js';
 import { getCashBook } from '../tools/cashbook.js';
 import { ensureData } from './data.js';
 import { integrationStatus, getCih } from '../cih/connector.js';
 import { loadMemory } from './memory.js';
 import { providerChain } from './llm.js';
+import { syncPayables } from './payables.js';
 
 export const BUSINESSES = ['biz_fatima', 'biz_hanout', 'biz_cafe', 'biz_taxi'];
 
@@ -13,6 +14,8 @@ export async function getState(businessId) {
   await ensureData();
   const mem0 = await loadMemory(businessId);
   setCashEntries(businessId, mem0.cash_entries);
+  setCarnet(businessId, mem0.carnet);
+  syncPayables(mem0, businessId);
   const acct = getAccount(businessId);
   const as_of = defaultAsOf(acct);
   const s = { business_id: businessId, as_of };

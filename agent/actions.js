@@ -13,6 +13,8 @@ import { audit, newId } from './memory.js';
 import { CASH_CATEGORIES } from '../tools/cashbook.js';
 import { CREDIT_OFFERS } from '../tools/credit.js';
 import { addCashEntry } from './cash.js';
+import { addSupplierDebt } from './payables.js';
+import { linkDebt } from './carnet.js';
 
 const money = (v) => ({ value: Number(v).toFixed(2), currency: 'MAD' });
 const clean = (s, max) => {
@@ -32,8 +34,8 @@ export const ACTION_TYPES = {
   SEND_PAYMENT_LINK: {
     tier: 'execute',
     otp: false,
-    describe: 'Create a CIH payment link to collect money a client owes (owner shares it on WhatsApp/SMS).',
-    params: { amount: { type: 'number', minimum: 10, maximum: 50000 }, description: { type: 'string', maxLength: 140 }, customer_name: { type: 'string', maxLength: 60 }, customer_phone: { type: 'string', pattern: '^2126\\d{8}$|^2127\\d{8}$' } },
+    describe: 'Create a CIH payment link to collect money a client owes (owner shares it on WhatsApp/SMS). For a debt from the carnet, pass its debt_id (from get_receivables): the reminder is linked and the debt is marked paid when CIH confirms payment.',
+    params: { amount: { type: 'number', minimum: 10, maximum: 50000 }, description: { type: 'string', maxLength: 140 }, customer_name: { type: 'string', maxLength: 60 }, customer_phone: { type: 'string', pattern: '^2126\\d{8}$|^2127\\d{8}$' }, debt_id: { type: 'string', maxLength: 30, pattern: '^dbt_[a-z0-9]+$' } },
     required: ['amount', 'description'],
   },
   CREATE_QR_CODE: {
@@ -70,6 +72,13 @@ export const ACTION_TYPES = {
     describe: 'Record a cash sale or cash expense the owner told you about, with its category. The owner confirms before it is saved.',
     params: { direction: { type: 'string', enum: ['in', 'out'] }, amount: { type: 'number', minimum: 1, maximum: 200000 }, category: { type: 'string', enum: [...new Set([...CASH_CATEGORIES.in, ...CASH_CATEGORIES.out])] }, date: { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$', maxLength: 10 } },
     required: ['direction', 'amount', 'category'],
+  },
+  DECLARE_SUPPLIER_DEBT: {
+    tier: 'prepare',
+    otp: false,
+    describe: 'Record a purchase the owner made on credit from a supplier (money she still owes), with the due date if she said it (else 30 days). Saved after she confirms; it then appears in the forecast and in the "Je dois" tab.',
+    params: { supplier_name: { type: 'string', maxLength: 60 }, amount: { type: 'number', minimum: 1, maximum: 200000 }, due_date: { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$', maxLength: 10 }, note: { type: 'string', maxLength: 80 } },
+    required: ['supplier_name', 'amount'],
   },
   REQUEST_CREDIT_CALLBACK: {
     tier: 'prepare',
@@ -198,6 +207,13 @@ export async function executeAgentTool(name, args, ctx) {
           const ids = new Set(acct.txs.map((t) => t.id));
           if (!args.params.transaction_ids.every((id) => ids.has(id))) return { ok: false, error: { code: 'invalid_params', message: 'Unknown transaction ids.' } };
         }
+        if (args.type === 'SEND_PAYMENT_LINK' && args.params.debt_id !== undefined) {
+          const d = (mem.carnet || []).find((x) => x.id === args.params.debt_id);
+          if (!d) return { ok: false, error: { code: 'invalid_params', message: 'Unknown debt_id. Use one from get_receivables.' } };
+          if (d.status === 'paid') return { ok: false, error: { code: 'invalid_params', message: 'This debt is already paid.' } };
+          if (args.params.amount > d.amount) return { ok: false, error: { code: 'invalid_params', message: `The customer owes ${d.amount} MAD; the link cannot ask for more.` } };
+          args.params = { ...args.params, customer_name: d.customer_name };
+        }
         const key = `${args.type}:${JSON.stringify(args.params)}`;
         const existing = mem.actions.find((a) => a.key === key && a.status === 'pending');
         if (existing) return { ok: true, data: { action_id: existing.id, status: 'pending', note: 'Already waiting for the owner.' } };
@@ -262,9 +278,16 @@ export async function decideAction(mem, businessId, actionId, { decision, otp })
         break;
       }
       case 'SEND_PAYMENT_LINK': {
-        const r = await cih.createPaymentLink({ accountId: meta.accountId, amount: money(a.params.amount), description: a.params.description, customer: a.params.customer_name ? { name: a.params.customer_name, phoneNumber: a.params.customer_phone } : undefined, allowedMethods: ['CARD', 'INSTANT_TRANSFER'] }, a.id);
-        const text = encodeURIComponent(`${a.params.description} — ${a.params.amount} MAD: ${r.result.url}`);
-        result = { ...r.result, share_url: a.params.customer_phone ? `https://wa.me/${a.params.customer_phone}?text=${text}` : `https://wa.me/?text=${text}` };
+        const debt = a.params.debt_id ? (mem.carnet || []).find((x) => x.id === a.params.debt_id && x.status !== 'paid') : null;
+        if (a.params.debt_id && !debt) return { ok: false, error: { code: 'not_found', message: 'This debt is no longer open.' } };
+        const r = await cih.createPaymentLink({ accountId: meta.accountId, amount: money(a.params.amount), description: a.params.description, reference: debt ? debt.id : undefined, customer: a.params.customer_name ? { name: a.params.customer_name, phoneNumber: a.params.customer_phone } : undefined, allowedMethods: ['CARD', 'INSTANT_TRANSFER'] }, a.id);
+        const message = debt ? `Salam ${debt.customer_name}, hada lien bach tkhelles ${a.params.amount} dh dyal l-kridi. Barak Allah fik.` : `${a.params.description} — ${a.params.amount} MAD`;
+        const text = encodeURIComponent(debt ? `${message} ${r.result.url}` : `${message}: ${r.result.url}`);
+        result = { ...r.result, message, share_url: a.params.customer_phone ? `https://wa.me/${a.params.customer_phone}?text=${text}` : `https://wa.me/?text=${text}` };
+        if (debt) {
+          linkDebt(mem, businessId, debt.id, r.result.paymentLinkId);
+          result.debt_id = debt.id;
+        }
         break;
       }
       case 'CREATE_QR_CODE': {
@@ -285,6 +308,9 @@ export async function decideAction(mem, businessId, actionId, { decision, otp })
         break;
       case 'DECLARE_CASH_ENTRY':
         result = { entry: addCashEntry(mem, businessId, a.params, { by: 'owner' }), note: 'Saved in your cash book. Not sent to anyone.' };
+        break;
+      case 'DECLARE_SUPPLIER_DEBT':
+        result = { debt: addSupplierDebt(mem, businessId, a.params, { by: 'owner' }), note: 'Saved in "Je dois". Mizan will remind you before the due date.' };
         break;
       case 'REQUEST_CREDIT_CALLBACK':
         result = { callback_id: newId('cb'), offer_id: a.params.offer_id, amount: a.params.amount, months: a.params.months || null, note: 'A CIH advisor will call you (sandbox). Only CIH decides on credit.' };

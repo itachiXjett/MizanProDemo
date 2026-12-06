@@ -64,12 +64,16 @@
           </section>
           <section class="view" id="view-actions" hidden></section>
           <section class="view" id="view-insights" hidden></section>
+          <section class="view" id="view-carnet" hidden aria-live="polite"></section>
+          <section class="view" id="view-debts" hidden aria-live="polite"></section>
         </div>
 
         <nav class="tabbar" aria-label="Navigation">
           <button type="button" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span data-i18n="tab_home"></span></button>
           <button type="button" data-tab="agent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><span data-i18n="tab_agent"></span></button>
           <button type="button" data-tab="actions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 16.2-3.5-3.5L4 14.2l5 5 11-11-1.5-1.5z"/></svg><span data-i18n="tab_actions"></span><b class="badge" id="badge" hidden></b></button>
+          <button type="button" data-tab="carnet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a1 1 0 0 1-1-1v-1H4v-2h1v-3H4v-2h1V8H4V6h1V4a1 1 0 0 1 1-1Zm3 4v2h7V7Zm0 4v2h7v-2Zm0 4v2h5v-2Z"/></svg><span data-i18n="tab_carnet"></span></button>
+          <button type="button" data-tab="debts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zm3 5v2h6V7zm0 4v2h6v-2zm0 4v2h4v-2z"/></svg><span data-i18n="tab_debts"></span></button>
           <button type="button" data-tab="insights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10h3v10zm5.5 0V4h3v16zM16 20v-7h3v7z"/></svg><span data-i18n="tab_insights"></span></button>
         </nav>
       </div>
@@ -119,6 +123,8 @@
       </div>
     </form>
   </dialog>
+
+  <input type="file" id="carnet-file" accept="image/*" capture="environment" hidden>
 
   <script type="module" src="app.js"></script>
 </body>

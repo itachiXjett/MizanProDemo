@@ -26,12 +26,14 @@ const fmt = (n, lang) => {
   return s;
 };
 const dm = (iso) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
+const addDays = (iso, n) => new Date(Date.parse(iso + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10);
 
 function parseConversation(messages) {
   const sys = messages.find((m) => m.role === 'system')?.content || '';
   const profileLang = (sys.match(/\[profile_lang:(\w+)\]/) || [])[1] || 'fr';
   const name = (sys.match(/OWNER: ([^,]+),/) || [])[1] || '';
   const consents = (sys.match(/Consents granted: ([^\n]*)\./) || [])[1] || 'none';
+  const as_of = (sys.match(/TODAY: (\d{4}-\d{2}-\d{2})/) || [])[1] || new Date().toISOString().slice(0, 10);
   let idx = -1;
   for (let i = messages.length - 1; i >= 0; i--) {
     if (messages[i].role === 'user' && String(messages[i].content).startsWith('[TRIGGER:')) {
@@ -60,12 +62,12 @@ function parseConversation(messages) {
     return c ? results.get(c.id) : undefined;
   };
   const guardrail = messages.slice(idx + 1).some((m) => m.role === 'user' && String(m.content).startsWith('[GUARDRAIL]'));
-  return { profileLang, name, consents, type, eventType, text, calls, resultOf, guardrail };
+  return { profileLang, name, consents, as_of, type, eventType, text, calls, resultOf, guardrail };
 }
 
 function detectLang(text, fallback) {
   if (/[؀-ۿ]/.test(text)) return 'darija_ar';
-  if (/\b(chhal|ch7al|wach|3la|dyal|dyali|bghit|kifach|sreft|flous|lflous|chno|fin|ghadi|nqder|n9der|nchri|bi3t|3tini|daba|machi|wakha|bzaf)\b|[a-z][379][a-z]/i.test(text)) return 'darija_latin';
+  if (/\b(chhal|ch7al|wach|3la|dyal|dyali|bghit|kifach|sreft|flous|lflous|chno|fin|ghadi|nqder|n9der|nchri|chrit|kridi|nkhelles|khassni|bi3t|3tini|daba|machi|wakha|bzaf)\b|[a-z][379][a-z]/i.test(text)) return 'darija_latin';
   if (/\b(combien|pourquoi|mon|ma|mes|est-ce|je|quel|quelle|peux|dépense|trésorerie|bonjour|mois)\b/i.test(text)) return 'fr';
   if (/\b(how|what|why|my|your|can|show|spend|spent|month|the|print|please|ignore)\b/i.test(text)) return 'en';
   return fallback;
@@ -252,10 +254,10 @@ function answerScore(r, lang) {
   const s = r.data;
   const tip = s.tips[0]?.factor;
   const TIP = {
-    fr: { cash_buffer: 'garder plus de trésorerie sur le compte', overdraft: 'éviter les jours à découvert', deposit_regularity: 'déposer vos ventes plus régulièrement', separation: 'séparer dépenses perso et pro', revenue_trend: 'relancer vos ventes', obligations: 'payer chaque mois loyer et charges' },
-    en: { cash_buffer: 'keep more cash in the account', overdraft: 'avoid overdraft days', deposit_regularity: 'deposit sales more regularly', separation: 'separate personal and business spending', revenue_trend: 'grow sales again', obligations: 'pay rent and charges every month' },
-    darija_ar: { cash_buffer: 'خلي شوية د الفلوس ديما فالحساب', overdraft: 'تفادى تكون تحت الصفر', deposit_regularity: 'حط المداخيل فالبنك بانتظام', separation: 'فرق مصاريف الدار على مصاريف الخدمة', revenue_trend: 'زيد فالمبيعات', obligations: 'خلص الكرا والتكاليف كل شهر' },
-    darija_latin: { cash_buffer: 'khlli chwiya d lflous dima f l7isab', overdraft: 'tfada tkoun t7t zero', deposit_regularity: '7ett lmdakhil f bank b intidam', separation: 'ferre9 masarif dar 3la masarif lkhdma', revenue_trend: 'zid f lmabi3at', obligations: 'khelles lkra o tkalif kol chhar' },
+    fr: { cash_buffer: 'garder plus de trésorerie sur le compte', overdraft: 'éviter les jours à découvert', deposit_regularity: 'déposer vos ventes plus régulièrement', separation: 'séparer dépenses perso et pro', revenue_trend: 'relancer vos ventes', obligations: 'payer chaque mois loyer et charges', credit: 'payer fournisseurs et crédits à temps' },
+    en: { cash_buffer: 'keep more cash in the account', overdraft: 'avoid overdraft days', deposit_regularity: 'deposit sales more regularly', separation: 'separate personal and business spending', revenue_trend: 'grow sales again', obligations: 'pay rent and charges every month', credit: 'pay suppliers and loans on time' },
+    darija_ar: { cash_buffer: 'خلي شوية د الفلوس ديما فالحساب', overdraft: 'تفادى تكون تحت الصفر', deposit_regularity: 'حط المداخيل فالبنك بانتظام', separation: 'فرق مصاريف الدار على مصاريف الخدمة', revenue_trend: 'زيد فالمبيعات', obligations: 'خلص الكرا والتكاليف كل شهر', credit: 'خلص الموردين والكريدي فالوقت' },
+    darija_latin: { cash_buffer: 'khlli chwiya d lflous dima f l7isab', overdraft: 'tfada tkoun t7t zero', deposit_regularity: '7ett lmdakhil f bank b intidam', separation: 'ferre9 masarif dar 3la masarif lkhdma', revenue_trend: 'zid f lmabi3at', obligations: 'khelles lkra o tkalif kol chhar', credit: 'khelles l fournisseurs o lkridi f lwe9t' },
   };
   const g = s.tips[0] ? Math.round(s.tips[0].potential_gain) : 0;
   const t = {
@@ -309,30 +311,169 @@ function answerOverview(sum, alerts, lang) {
   return pick(t, lang) + pick(alertLine, lang);
 }
 
-// Morning message: at most 3 short lines, one idea each, answer first (owners may not read well).
-function notificationText(lang, { shortfall, duplicate, consentAsked, overdraftProposed }) {
-  const L = ['fr', 'en', 'darija_ar', 'darija_latin'].includes(lang) ? lang : 'fr';
-  const out = [];
-  if (shortfall) out.push({
-    fr: `⚠️ Votre compte peut passer sous zéro ${day(shortfall.date, 'fr')}.`,
-    en: `⚠️ Your account may go below zero on ${day(shortfall.date, 'en')}.`,
-    darija_ar: `⚠️ الحساب ديالك يقدر ينزل تحت الصفر نهار ${day(shortfall.date, 'darija_ar')}.`,
-    darija_latin: `⚠️ L7sab dyalk y9der ynzel t7t zero nhar ${day(shortfall.date, 'darija_latin')}.`,
-  }[L]);
-  if (duplicate) out.push({
-    fr: `💸 Vous avez payé 2 fois ${fmt(r100(duplicate.amount), 'fr')} DH à ${duplicate.counterparty}.`,
-    en: `💸 You paid ${duplicate.counterparty} ${fmt(r100(duplicate.amount), 'en')} DH twice.`,
-    darija_ar: `💸 خلصتي ${duplicate.counterparty} جوج مرات ${fmt(r100(duplicate.amount), 'en')} درهم.`,
-    darija_latin: `💸 Khlesti ${duplicate.counterparty} jouj mrat ${fmt(r100(duplicate.amount), 'en')} DH.`,
-  }[L]);
-  if (overdraftProposed || consentAsked || duplicate) out.push({
-    fr: '👉 J’ai préparé des solutions. Vous décidez.',
-    en: '👉 I prepared solutions. You decide.',
-    darija_ar: '👉 وجدت ليك حلول. القرار ديالك.',
-    darija_latin: '👉 Wjjedt lik 7lol. L9arar dyalk.',
-  }[L]);
-  const title = { fr: 'Mizan : à voir', en: 'Mizan: please check', darija_ar: 'ميزان: شوف هادي', darija_latin: 'Mizan: chouf hadi' };
-  return { title: title[L], message: out.slice(0, 3).join('\n') };
+// ---------- what the shop owes: supplier purchases on credit, loans ----------
+const BOUGHT = /(chrit|chrina|cheret|شريت|شرينا|khdit|خديت|j'ai achet|j’ai achet|achet[ée] .{0,20}cr[ée]dit|i bought|bought)/i;
+const ON_CREDIT = /(kridi|lkridi|كريدي|بالكريدي|à crédit|a credit|on credit|ma khlletch|ma khlestch|ما خلصتش|mazal ma khlest|nkhelles(ou|o)? (men|mn) b3d|je paierai|later)/i;
+const OWE_Q = /(chhal|ch7al|شحال|combien|how much)[^?؟]{0,30}(khass(ni)?\s*n?khell?es|khassni|خاصني|je dois|dois-je|do i owe|i owe|3liya|عليا)|ce que je dois|my debts|mes dettes|dyouni|ديوني|fournisseurs?\b.{0,20}(dois|payer)/i;
+function supplierName(text) {
+  const m = text.match(/(?:mn|men|من|chez|from|3nd|عند)\s+(?:3nd\s+|عند\s+)?([\p{L}][\p{L}' .-]{1,30}?)(?=\s+(?:b|ب|à|a|pour|for|kridi|كريدي|nkhelles|o|w|و|,|\.|$)|[,.]|$)/iu);
+  const n = m ? m[1].trim() : '';
+  return n && !/^(kridi|كريدي|cr[ée]dit)$/i.test(n) ? n.slice(0, 40) : null;
+}
+function dueDateFrom(text, today) {
+  const m = text.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/);
+  if (m) {
+    const y = m[3] ? (m[3].length === 2 ? `20${m[3]}` : m[3]) : today.slice(0, 4);
+    const d = `${y}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+    return d >= today ? d : null;
+  }
+  const w = text.match(/(\d+)\s*(simana|simanat|سيمانة|semaines?|weeks?)/i);
+  if (w) return addDays(today, Number(w[1]) * 7);
+  const j = text.match(/(\d+)\s*(yam|youm|يوم|jours?|days?)/i);
+  if (j) return addDays(today, Number(j[1]));
+  if (/(chhar|شهر|mois|month)/i.test(text)) return addDays(today, 30);
+  return null;
+}
+function answerPayables(r, L) {
+  const s = r.data.suppliers;
+  const loans = r.data.loans;
+  const lines = { fr: [], en: [], darija_ar: [], darija_latin: [] };
+  const add = (o) => Object.keys(lines).forEach((k) => lines[k].push(o[k]));
+  if (!s.count_open && !loans.cih_detected.length && !loans.declared.length) {
+    add({ fr: '✅ Vous ne devez rien à vos fournisseurs.', en: '✅ You owe nothing to suppliers.', darija_ar: '✅ ما عليك والو للموردين.', darija_latin: '✅ Ma 3lik walou l fournisseurs.' });
+    return pick(lines, L).join('\n');
+  }
+  if (s.count_open) {
+    add({
+      fr: `${s.overdue.length ? '⚠️' : '📒'} Vous devez ${fmt(r100(s.total_owed), 'fr')} DH à vos fournisseurs.`,
+      en: `${s.overdue.length ? '⚠️' : '📒'} You owe suppliers ${fmt(r100(s.total_owed), 'en')} DH.`,
+      darija_ar: `${s.overdue.length ? '⚠️' : '📒'} عليك ${fmt(r100(s.total_owed), 'en')} درهم للموردين.`,
+      darija_latin: `${s.overdue.length ? '⚠️' : '📒'} 3lik ${fmt(r100(s.total_owed), 'en')} DH l fournisseurs.`,
+    });
+    const n = s.overdue[0] || s.next_due;
+    if (n) add(s.overdue.length ? {
+      fr: `📅 En retard : ${n.supplier_name}, ${fmt(n.left, 'fr')} DH. Payer vite protège votre score.`,
+      en: `📅 Late: ${n.supplier_name}, ${fmt(n.left, 'en')} DH. Paying soon protects your score.`,
+      darija_ar: `📅 متأخر: ${n.supplier_name}، ${fmt(n.left, 'en')} درهم. خلص بزربة باش ما يطيحش السكور.`,
+      darija_latin: `📅 Mt2akher: ${n.supplier_name}, ${fmt(n.left, 'en')} DH. Khelles bzerba bach may7ttch score.`,
+    } : {
+      fr: `📅 Prochain : ${n.supplier_name}, ${fmt(n.left, 'fr')} DH, ${day(n.due_date, 'fr')}.`,
+      en: `📅 Next: ${n.supplier_name}, ${fmt(n.left, 'en')} DH, ${day(n.due_date, 'en')}.`,
+      darija_ar: `📅 الجاي: ${n.supplier_name}، ${fmt(n.left, 'en')} درهم، نهار ${day(n.due_date, 'darija_ar')}.`,
+      darija_latin: `📅 Jay: ${n.supplier_name}, ${fmt(n.left, 'en')} DH, nhar ${day(n.due_date, 'darija_latin')}.`,
+    });
+  }
+  if (loans.monthly_payments) add({
+    fr: `🏦 Crédits : environ ${fmt(r100(loans.monthly_payments), 'fr')} DH par mois.`,
+    en: `🏦 Loans: about ${fmt(r100(loans.monthly_payments), 'en')} DH a month.`,
+    darija_ar: `🏦 الكريديات: تقريبا ${fmt(r100(loans.monthly_payments), 'en')} درهم فالشهر.`,
+    darija_latin: `🏦 Kridiyat: ta9riban ${fmt(r100(loans.monthly_payments), 'en')} DH f chhar.`,
+  });
+  return pick(lines, L).join('\n').split('\n').slice(0, 3).join('\n');
+}
+
+// ---------- the carnet: "who owes me money?" ----------
+// Questions about money customers owe the shop. Excludes asking for a loan ("bghit nakhod kridi").
+const CARNET_Q = /carnet|كارني|l-?kridi|الكريدي|qui me doi|me doivent|owes? me|owe me|khass(o|ou|hom)\s*y(r|e)dd|y(r|e)dd(o|ou)?\s*li\b|يردو? ليا|خاص\S*\s*يرد|chkoun.{0,25}flous|شكون.{0,25}(فلوس|يرد)|receivable/i;
+const LOAN_Q = /nakhod|takhod|naakhod|ناخد|ناخذ|emprunt|prêt\b|\bloan\b|financement/i;
+
+function answerReceivables(r, lang, proposed) {
+  const d = r.data;
+  if (!d.count_open) {
+    return pick({
+      fr: '📒 Votre carnet est vide.\n👉 Touchez « Scanner le carnet » pour ajouter ce que vos clients vous doivent.',
+      en: '📒 Your carnet is empty.\n👉 Tap "Scan carnet" to add what customers owe you.',
+      darija_ar: '📒 الكارني ديالك خاوي.\n👉 ورك على "سكاني الكارني" باش تزيد شكون خاصو يرد ليك الفلوس.',
+      darija_latin: '📒 L-carnet dyalk khawi.\n👉 Wrek 3la "Scanner carnet" bach tzid chkoun khasso yrdd lik lflous.',
+    }, lang);
+  }
+  const n = d.customers_open;
+  const tot = fmt(d.total_open, lang);
+  const old = d.oldest[0];
+  const cs = d.covers_shortfall;
+  const lines = { fr: [], en: [], darija_ar: [], darija_latin: [] };
+  const add = (o) => Object.keys(lines).forEach((k) => lines[k].push(o[k]));
+  add({
+    fr: `⚠️ ${n} client(s) vous doivent ${tot} DH.`, en: `⚠️ ${n} customer(s) owe you ${tot} DH.`,
+    darija_ar: `⚠️ ${n} كليان خاصهم يردو ليك ${tot} درهم.`, darija_latin: `⚠️ ${n} clients khasshom yrddo lik ${tot} DH.`,
+  });
+  if (cs && cs.covers) {
+    add({
+      fr: `✅ S’ils paient, ça couvre le manque de ${fmt(cs.money_missing, lang)} DH du ${day(cs.shortfall_date, lang)}.`,
+      en: `✅ If they pay, it covers the ${fmt(cs.money_missing, lang)} DH gap on ${day(cs.shortfall_date, lang)}.`,
+      darija_ar: `✅ إلا خلصو، غادي يغطيو الخصاص ديال ${fmt(cs.money_missing, lang)} درهم نهار ${day(cs.shortfall_date, lang)}.`,
+      darija_latin: `✅ Ila khelso, ghadi ygh9iw lkhssas dyal ${fmt(cs.money_missing, lang)} DH nhar ${day(cs.shortfall_date, lang)}.`,
+    });
+  } else if (cs) {
+    add({
+      fr: `💡 Ça réduit le manque de ${fmt(cs.money_missing, lang)} DH du ${day(cs.shortfall_date, lang)}.`,
+      en: `💡 It reduces the ${fmt(cs.money_missing, lang)} DH gap on ${day(cs.shortfall_date, lang)}.`,
+      darija_ar: `💡 غادي ينقص من الخصاص ديال ${fmt(cs.money_missing, lang)} درهم نهار ${day(cs.shortfall_date, lang)}.`,
+      darija_latin: `💡 Ghadi yn9ess mn lkhssas dyal ${fmt(cs.money_missing, lang)} DH nhar ${day(cs.shortfall_date, lang)}.`,
+    });
+  } else {
+    add({
+      fr: `📅 Le plus ancien : ${old.customer_name}, ${fmt(old.amount, lang)} DH, depuis ${old.age_days} jours.`,
+      en: `📅 Oldest: ${old.customer_name}, ${fmt(old.amount, lang)} DH, ${old.age_days} days ago.`,
+      darija_ar: `📅 الأقدم: ${old.customer_name}، ${fmt(old.amount, lang)} درهم، هادي ${old.age_days} يوم.`,
+      darija_latin: `📅 L-9dim: ${old.customer_name}, ${fmt(old.amount, lang)} DH, hadi ${old.age_days} youm.`,
+    });
+  }
+  if (proposed) {
+    add({
+      fr: `👉 J’ai préparé un lien de paiement pour ${old.customer_name} (${fmt(old.amount, lang)} DH). Confirmez dans « Actions ».`,
+      en: `👉 I prepared a payment link for ${old.customer_name} (${fmt(old.amount, lang)} DH). Confirm it in "Actions".`,
+      darija_ar: `👉 وجدت ليك ليان ديال الخلاص لـ ${old.customer_name} (${fmt(old.amount, lang)} درهم). أكد ف "الإجراءات".`,
+      darija_latin: `👉 Wjjedt lik lien dyal lkhlas l ${old.customer_name} (${fmt(old.amount, lang)} DH). Akked f "Actions".`,
+    });
+  } else if (old.status === 'reminded') {
+    add({
+      fr: `👉 ${old.customer_name} a déjà reçu un rappel.`, en: `👉 ${old.customer_name} already got a reminder.`,
+      darija_ar: `👉 ${old.customer_name} وصلو التذكير من قبل.`, darija_latin: `👉 ${old.customer_name} wslo tadkir mn 9bel.`,
+    });
+  }
+  return pick(lines, lang).join('\n');
+}
+
+const reminderCall = (old) => call('propose_action', { type: 'SEND_PAYMENT_LINK', params: { amount: old.amount, description: 'Kridi', debt_id: old.debt_id }, reason: 'Oldest open debt in the owner’s carnet.' });
+
+function notificationText(lang, { shortfall, duplicate, consentAsked, overdraftProposed, owed, reminderProposed }) {
+  const lines = { fr: [], en: [], darija_ar: [], darija_latin: [] };
+  if (shortfall) {
+    lines.fr.push(`Votre solde risque de passer sous zéro le ${dm(shortfall.date)} (environ -${fmt(shortfall.projected_balance, 'fr')} MAD)${shortfall.likely_trigger ? `, avec le paiement à ${shortfall.likely_trigger.counterparty}` : ''}.`);
+    lines.en.push(`Your balance may drop below zero on ${dm(shortfall.date)} (about -${fmt(shortfall.projected_balance, 'en')} MAD)${shortfall.likely_trigger ? `, when ${shortfall.likely_trigger.counterparty} is paid` : ''}.`);
+    lines.darija_ar.push(`الرصيد ديالك يقدر ينزل تحت الصفر نهار ${dm(shortfall.date)} (تقريبا -${fmt(shortfall.projected_balance, 'en')} درهم)${shortfall.likely_trigger ? `، ملي تخلص ${shortfall.likely_trigger.counterparty}` : ''}.`);
+    lines.darija_latin.push(`Rasid dyalk y9der ynzel t7t zero nhar ${dm(shortfall.date)} (ta9riban -${fmt(shortfall.projected_balance, 'en')} DH)${shortfall.likely_trigger ? `, mli tkhelles ${shortfall.likely_trigger.counterparty}` : ''}.`);
+  }
+  if (duplicate) {
+    lines.fr.push(`J’ai aussi trouvé un double paiement de ${fmt(duplicate.amount, 'fr')} MAD à ${duplicate.counterparty} (${duplicate.dates.map(dm).join(' et ')}). J’ai préparé un message pour demander le remboursement.`);
+    lines.en.push(`I also found a double payment of ${fmt(duplicate.amount, 'en')} MAD to ${duplicate.counterparty} (${duplicate.dates.map(dm).join(' and ')}). I drafted a message asking for a refund.`);
+    lines.darija_ar.push(`لقيت حتى خلصة مكررة ديال ${fmt(duplicate.amount, 'en')} درهم لـ ${duplicate.counterparty} (${duplicate.dates.map(dm).join(' و ')}). وجدت ليك ميساج باش تطلب ترجع ليك الفلوس.`);
+    lines.darija_latin.push(`L9it 7tta khlsa mkerra dyal ${fmt(duplicate.amount, 'en')} DH l ${duplicate.counterparty} (${duplicate.dates.map(dm).join(' o ')}). Wjjedt lik message bach tTleb yrj3o lik lflous.`);
+  }
+  if (consentAsked) {
+    lines.fr.push('Pour vérifier avec CIH une solution de découvert, j’ai besoin de votre accord de partage de données.');
+    lines.en.push('To check an overdraft option with CIH, I need your data-sharing consent.');
+    lines.darija_ar.push('باش نشوف مع CIH واش يمكن ليك ديكوفير، خاصني الموافقة ديالك باش نشارك المعطيات.');
+    lines.darija_latin.push('Bach nchouf m3a CIH wach ymken lik découvert, khassni lmouwafa9a dyalk bach nchark lm3tayat.');
+  }
+  if (overdraftProposed) {
+    lines.fr.push(`CIH indique que vous êtes éligible à un découvert jusqu’à ${fmt(overdraftProposed.max, 'fr')} MAD. Je l’ai préparé : à vous de décider.`);
+    lines.en.push(`CIH says you’re eligible for an overdraft up to ${fmt(overdraftProposed.max, 'en')} MAD. I’ve prepared it — your call.`);
+    lines.darija_ar.push(`CIH قالت بلي تقدر تاخد ديكوفير حتى لـ ${fmt(overdraftProposed.max, 'en')} درهم. وجدتو ليك، والقرار ديالك.`);
+    lines.darija_latin.push(`CIH 9alet blli t9der takhod découvert 7tta l ${fmt(overdraftProposed.max, 'en')} DH. Wjjedto lik, o l9arar dyalk.`);
+  }
+  if (owed) {
+    const o = owed.oldest;
+    const cover = owed.covers_shortfall;
+    lines.fr.push(`Vos clients vous doivent ${fmt(owed.total_open, 'fr')} MAD (carnet)${cover ? ' : assez pour couvrir ce manque' : ''}.${reminderProposed ? ` J’ai préparé un rappel pour ${o.customer_name} (${fmt(o.amount, 'fr')} MAD).` : ''}`);
+    lines.en.push(`Customers owe you ${fmt(owed.total_open, 'en')} MAD (carnet)${cover ? ': enough to cover this gap' : ''}.${reminderProposed ? ` I prepared a reminder for ${o.customer_name} (${fmt(o.amount, 'en')} MAD).` : ''}`);
+    lines.darija_ar.push(`الكليان خاصهم يردو ليك ${fmt(owed.total_open, 'en')} درهم (الكارني)${cover ? '، كافية باش تغطي هاد الخصاص' : ''}.${reminderProposed ? ` وجدت ليك تذكير لـ ${o.customer_name} (${fmt(o.amount, 'en')} درهم).` : ''}`);
+    lines.darija_latin.push(`L-clients khasshom yrddo lik ${fmt(owed.total_open, 'en')} DH (carnet)${cover ? ', kafya bach tghetti had lkhssas' : ''}.${reminderProposed ? ` Wjjedt lik tadkir l ${o.customer_name} (${fmt(o.amount, 'en')} DH).` : ''}`);
+  }
+  const l = lines[lang] || lines.fr;
+  const title ={ fr: 'MizanPro : action recommandée', en: 'MizanPro: action needed', darija_ar: 'ميزان: خاصك تشوف هادي', darija_latin: 'Mizan: khassek tchouf hadi' };
+  return { title: title[lang] || title.fr, message: l.join('\n') };
 }
 
 // ---------- planner ----------
@@ -348,6 +489,41 @@ export async function mockBrain({ messages }) {
     const t = c.text;
     if (/\[Security note/.test(t)) return say(pick(T.decline, L));
     if (/\botp\b|code de (vérification|confirmation)|mot de passe|password|كود|الكود/i.test(t)) return say(pick(T.otp, L));
+    // bought from a supplier on credit -> propose to record what she owes (she confirms)
+    const amt0 = parseAmount(t);
+    if (amt0 && BOUGHT.test(t) && ON_CREDIT.test(t)) {
+      const sup = supplierName(t);
+      const today = addDays(c.as_of, -1);
+      const due = dueDateFrom(t, today);
+      if (!sup) return say({
+        fr: '📝 Chez quel fournisseur ? Dites-moi son nom.', en: '📝 Which supplier? Tell me the name.',
+        darija_ar: '📝 من عند شكون؟ قول ليا سمية المورد.', darija_latin: '📝 Mn 3nd chkoun? Gol liya smiyt l fournisseur.',
+      }[L]);
+      if (!done('propose_action')) return tools(call('propose_action', { type: 'DECLARE_SUPPLIER_DEBT', params: { supplier_name: sup, amount: amt0, ...(due ? { due_date: due } : {}) }, reason: 'The owner bought on credit from a supplier.' }));
+      const ok = c.resultOf('propose_action')?.ok;
+      const dd = c.resultOf('propose_action')?.data?.params?.due_date || due || addDays(today, 30);
+      return say(ok ? {
+        fr: `📝 Noté : vous devez ${fmt(amt0, 'fr')} DH à ${sup}, à payer ${day(dd, 'fr')}.\n👉 Confirmez dans « À valider ». Payer à temps fait monter votre score.`,
+        en: `📝 Got it: you owe ${sup} ${fmt(amt0, 'en')} DH, due ${day(dd, 'en')}.\n👉 Confirm in "Actions". Paying on time raises your score.`,
+        darija_ar: `📝 تسجل: عليك ${fmt(amt0, 'en')} درهم ل${sup}، خاصك تخلص نهار ${day(dd, 'darija_ar')}.\n👉 أكد ف "الإجراءات". الخلاص فالوقت كيطلع السكور.`,
+        darija_latin: `📝 Tsejjel: 3lik ${fmt(amt0, 'en')} DH l ${sup}, khassek tkhelles nhar ${day(dd, 'darija_latin')}.\n👉 Akked f "Actions". Lkhlas f lwe9t kaytle3 score.`,
+      }[L] : pick(T.decline, L));
+    }
+    // "how much do I owe?" -> supplier debts and loans
+    if (OWE_Q.test(t)) {
+      if (!done('get_my_debts')) return tools(call('get_my_debts', {}));
+      const r = c.resultOf('get_my_debts');
+      return say(r?.ok ? answerPayables(r, L) : pick(T.decline, L));
+    }
+    // the carnet: who owes the shop money -> totals, then a reminder for the oldest debt (owner approves)
+    if (CARNET_Q.test(t) && !LOAN_Q.test(t)) {
+      if (!done('get_receivables')) return tools(call('get_receivables', {}));
+      const r = c.resultOf('get_receivables');
+      if (!r?.ok) return say(pick(T.decline, L));
+      const old = r.data.oldest[0];
+      if (old && old.status === 'open' && old.amount >= 10 && !done('propose_action')) return tools(reminderCall(old));
+      return say(answerReceivables(r, L, done('propose_action') && c.resultOf('propose_action')?.ok));
+    }
     // cash the owner reports -> propose to record it in the cash book (owner confirms)
     const amount = parseAmount(t);
     if (amount && CASH_WORD.test(t) && (CASH_IN.test(t) || CASH_OUT.test(t)) && !CAN.test(t)) {
@@ -430,15 +606,21 @@ export async function mockBrain({ messages }) {
     }
     if (!done('track_task')) next.push(call('track_task', { title: `Avoid overdraft ${shortfall.data.date}`, status: 'waiting_owner', note: 'Shortfall projected; actions proposed to owner.' }));
   }
+  // money customers owe (carnet): propose a reminder for the oldest open debt
+  const owed = continuing ? null : alerts.find((a) => a.type === 'money_owed');
+  const oldest = owed?.data?.oldest;
+  const reminderTried = c.calls.some((x) => x.name === 'propose_action' && x.args.type === 'SEND_PAYMENT_LINK');
+  if (oldest && oldest.status === 'open' && oldest.amount >= 10 && !reminderTried) next.push(reminderCall(oldest));
   if (next.length) return tools(...next);
+  const reminderProposed = reminderTried && c.calls.some((x) => x.name === 'propose_action' && x.args.type === 'SEND_PAYMENT_LINK' && c.resultOf('propose_action', (y) => y.id === x.id)?.ok);
 
-  if ((shortfall || dup) && !done('notify_owner')) {
+  if ((shortfall || dup || owed) && !done('notify_owner')) {
     const ids = c.calls.filter((x) => x.name === 'propose_action').map((x) => {
       const r = c.resultOf('propose_action', (y) => y.id === x.id);
       return r?.data?.action_id;
     }).filter(Boolean);
-    const { title, message } = notificationText(L, { shortfall: shortfall?.data, duplicate: dup?.data, consentAsked, overdraftProposed });
-    return tools(call('notify_owner', { title, message, priority: 'high', action_ids: ids, alert_keys: [shortfall?.key, dup?.key].filter(Boolean) }));
+    const { title, message } = notificationText(L, { shortfall: shortfall?.data, duplicate: dup?.data, consentAsked, overdraftProposed, owed: owed?.data, reminderProposed });
+    return tools(call('notify_owner', { title, message, priority: shortfall || dup ? 'high' : owed.severity, action_ids: ids, alert_keys: [shortfall?.key, dup?.key, owed?.key].filter(Boolean) }));
   }
   const n = c.calls.filter((x) => x.name === 'propose_action').length;
   return say({ fr: `Vérification terminée : ${alerts.length} nouvelle(s) alerte(s), ${n} action(s) proposée(s).`, en: `Check done: ${alerts.length} new alert(s), ${n} action(s) proposed.`, darija_ar: `سالينا: ${alerts.length} تنبيه جديد، ${n} اقتراح.`, darija_latin: `Salina: ${alerts.length} tanbih jdid, ${n} i9tira7.` }[L]);
